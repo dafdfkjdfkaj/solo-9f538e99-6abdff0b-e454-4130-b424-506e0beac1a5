@@ -5,12 +5,13 @@
 == 服务可达性 ==
   GET /health -> 200 {'status': 'ok', 'service': 'vgw-switch-drill', 'version': '1.0.0'}
   GET /docs  -> 200 bytes=790 swagger_ui=True
-  GET /openapi.json 包含 /api/drills 与 /api/drills/{drill_id} ✓
+  GET /openapi.json 含 /api/drills、结果、/mirror、pause、resume ✓
+  DrillConfig 暴露镜像观察端口/方向/副本上限/满队列规则 ✓
 
 == 场景① 正常换机（首份 GARP 正常到达） ==
   配置: {"probe_start_s": 0.3, "probe_interval_s": 0.4, "probe_stop_s": 5.6, "switch_at_s": 2.0, "aging_s": 6.0, "garp_max": 3, "garp_interval_s": 0.5, "garp_start_offset_s": 0.0, "lose_first_garp": false}
-  已创建 drill_id=0dc1a9e19918，等待演练结束（约 6.6s）...
-  结束 status=completed 墙钟=6.8s 恢复=True 恢复耗时=0.301s
+  已创建 drill_id=ffa082589a93，等待演练结束（约 6.6s）...
+  结束 status=completed 墙钟=6.6s 恢复=True 恢复耗时=0.3001s
   [PASS] 演练正常结束
   [PASS] 无引擎异常事件
   [PASS] 结果回显配置一致
@@ -28,8 +29,8 @@
 
 == 场景② 首份通告丢失（丢帧占额度，第二份成功） ==
   配置: {"probe_start_s": 0.3, "probe_interval_s": 0.4, "probe_stop_s": 5.6, "switch_at_s": 2.0, "aging_s": 6.0, "garp_max": 2, "garp_interval_s": 0.5, "garp_start_offset_s": 0.0, "lose_first_garp": true}
-  已创建 drill_id=a0894be69e41，等待演练结束（约 6.6s）...
-  结束 status=completed 墙钟=6.6s 恢复=True 恢复耗时=0.7003s
+  已创建 drill_id=55b359c9b8f3，等待演练结束（约 6.6s）...
+  结束 status=completed 墙钟=6.9s 恢复=True 恢复耗时=0.7017s
   [PASS] 演练正常结束
   [PASS] 无引擎异常事件
   [PASS] 结果回显配置一致
@@ -46,8 +47,8 @@
 
 == 场景③ 额度用尽后的老化（唯一 GARP 丢失，老化后泛洪恢复） ==
   配置: {"probe_start_s": 0.2, "probe_interval_s": 0.3, "probe_stop_s": 7.4, "switch_at_s": 1.5, "aging_s": 2.0, "garp_max": 1, "garp_interval_s": 0.5, "garp_start_offset_s": 0.0, "lose_first_garp": true}
-  已创建 drill_id=11413d143cf3，等待演练结束（约 8.4s）...
-  结束 status=completed 墙钟=8.6s 恢复=True 恢复耗时=1.9999s
+  已创建 drill_id=064db9734f25，等待演练结束（约 8.4s）...
+  结束 status=completed 墙钟=8.6s 恢复=True 恢复耗时=2.0012s
   [PASS] 演练正常结束
   [PASS] 无引擎异常事件
   [PASS] 结果回显配置一致
@@ -65,7 +66,7 @@
 
 == 场景④ 始终无应答（无 GARP、老化未到，报尚未恢复） ==
   配置: {"probe_start_s": 0.2, "probe_interval_s": 0.25, "probe_stop_s": 3.0, "switch_at_s": 1.0, "aging_s": 60.0, "garp_max": 0, "garp_interval_s": 0.5, "garp_start_offset_s": 0.0, "lose_first_garp": false}
-  已创建 drill_id=fb3c34846f03，等待演练结束（约 4.0s）...
+  已创建 drill_id=4034887fe8b7，等待演练结束（约 4.0s）...
   结束 status=completed 墙钟=4.1s 恢复=False 恢复耗时=Nones
   [PASS] 演练正常结束
   [PASS] 无引擎异常事件
@@ -79,6 +80,93 @@
   [PASS] 所有切换后探测均被送往旧 P1 且无应答
   [PASS] 不应出现 recovery_detected 事件
 
+== 场景⑤ 泛洪镜像（两选中端口各一份，查询返回实收帧原文） ==
+  配置: {"probe_start_s": 0.3, "probe_interval_s": 0.4, "probe_stop_s": 3.4, "switch_at_s": 1.2, "aging_s": 0.6, "garp_max": 0, "garp_interval_s": 0.5, "garp_start_offset_s": 0.0, "lose_first_garp": false, "mirror_enabled": true, "mirror_ports": ["p1_old", "p2_new"], "mirror_directions": ["ingress", "egress"], "mirror_copy_cap": 100, "mirror_full_policy": "drop_oldest", "mirror_start_paused": false}
+  已创建 drill_id=32fc5a6b002a，等待演练结束（约 5.4s）...
+  结束 status=completed 墙钟=5.4s 恢复=True 恢复耗时=0.7011s
+  GET /mirror -> 200 copies=18 received=18 missing=[]
+  [PASS] 演练正常结束
+  [PASS] 无引擎异常事件
+  [PASS] 结果回显配置一致
+  [PASS] 结果包含镜像汇总 mirror
+  [PASS] 观察端口回显一致
+  [PASS] 镜像方向回显一致
+  [PASS] 待发副本上限回显一致
+  [PASS] 队满规则回显一致
+  [PASS] 方向口径说明包含实收/实际发出
+  [PASS] 已创建镜像副本
+  [PASS] 全部副本在宽限内被镜像接收端实收
+  [PASS] 结算：无到期未收副本且已 finalize
+  [PASS] 无缺失副本编号
+  [PASS] 实收编号覆盖 1..N（端口+方向+副本编号标记完整）
+  [PASS] 两个选中端口的 ingress/egress 各有一份实收副本
+  [PASS] 存在被交换机泛洪的探测帧
+  [PASS] 泛洪探测帧在 P1/P2 各有出方向镜像副本（端口画像）
+  [PASS] 每份实收副本的十六进制原文长度/SHA-256 与帧一致
+  [PASS] 实收帧原文为完整 Ethernet II（ethertype 0x0800/0x0806）
+  [PASS] 泛洪镜像不影响业务：无引擎异常
+  [PASS] 镜像开启时业务仍按常恢复（业务转发不受影响）
+
+== 场景⑥ 镜像从暂停开始 + 运行中暂停/恢复（业务照常） ==
+  配置: {"probe_start_s": 0.3, "probe_interval_s": 0.4, "probe_stop_s": 5.4, "switch_at_s": 1.4, "aging_s": 3.0, "garp_max": 2, "garp_interval_s": 0.5, "garp_start_offset_s": 0.15, "lose_first_garp": false, "mirror_enabled": true, "mirror_ports": ["p0_host", "p1_old", "p2_new"], "mirror_directions": ["ingress", "egress"], "mirror_copy_cap": 100, "mirror_full_policy": "drop_oldest", "mirror_start_paused": true}
+  已创建 drill_id=acde99464810，等待演练结束（约 7.4s）...
+  [resume] -> 200 {'drill_id': 'acde99464810', 'action': 'resume', 'mirror_paused': False, 'status': 'running', 'note': '镜像已恢复并开始排空积压副本'}
+  [pause] -> 200 {'drill_id': 'acde99464810', 'action': 'pause', 'mirror_paused': True, 'status': 'running', 'note': '镜像已暂停'}
+  [resume] -> 200 {'drill_id': 'acde99464810', 'action': 'resume', 'mirror_paused': False, 'status': 'running', 'note': '镜像已恢复并开始排空积压副本'}
+  [pause] -> 200 {'drill_id': 'acde99464810', 'action': 'pause', 'mirror_paused': True, 'status': 'running', 'note': '镜像已暂停'}
+  [resume] -> 200 {'drill_id': 'acde99464810', 'action': 'resume', 'mirror_paused': False, 'status': 'running', 'note': '镜像已恢复并开始排空积压副本'}
+  结束 status=completed 墙钟=7.2s 恢复=True 恢复耗时=0.5002s
+  GET /mirror -> 200 copies=37 received=37 missing=[]
+  [PASS] 演练正常结束
+  [PASS] 无引擎异常事件
+  [PASS] 结果回显配置一致
+  [PASS] 结果包含镜像汇总
+  [PASS] 镜像按配置从暂停开始
+  [PASS] 运行中至少暂停 2 次、恢复 3 次（含从暂停开始后的首次恢复）
+  [PASS] 演练结束时镜像处于恢复状态
+  [PASS] 暂停期间确有副本被丢弃（镜像采集确实停止）
+  [PASS] 恢复采集后仍产生并实收副本
+  [PASS] 事件流含 api 触发的 mirror_paused
+  [PASS] 镜像暂停/恢复期间业务照常恢复
+  [PASS] 暂停期间 MAC 学习/业务转发事件照常记录（业务未停）
+  [PASS] 镜像暂停期间仍发生 VMAC 迁移学习（业务转发未被镜像拖停）
+
+== 场景⑦ 满队列 drop_oldest（替换最早排队，保留最新现场） ==
+  配置: {"probe_start_s": 0.2, "probe_interval_s": 0.3, "probe_stop_s": 2.6, "switch_at_s": 1.0, "aging_s": 0.8, "garp_max": 0, "garp_interval_s": 0.5, "garp_start_offset_s": 0.0, "lose_first_garp": false, "mirror_enabled": true, "mirror_ports": ["p1_old", "p2_new"], "mirror_directions": ["ingress", "egress"], "mirror_copy_cap": 3, "mirror_full_policy": "drop_oldest", "mirror_tx_interval_s": 0.35, "mirror_start_paused": false}
+  已创建 drill_id=2229eb5636ec，等待演练结束（约 4.4s）...
+  结束 status=completed 墙钟=4.6s 恢复=True 恢复耗时=0.7014s
+  GET /mirror -> 200 copies=19 received=11 missing=[3, 5, 7, 9, 10, 12, 14, 16]
+  [PASS] 演练正常结束
+  [PASS] 无引擎异常事件
+  [PASS] 结果回显配置一致
+  [PASS] 结果包含镜像汇总
+  [PASS] 所用规则为 drop_oldest（保留最新现场）
+  [PASS] 确有早期排队副本被替换（满队列发生）
+  [PASS] drop_oldest 规则下不出现“丢弃新副本”
+  [PASS] 缺失副本编号已列出
+  [PASS] 每个缺失编号都标注原因为 replaced_older
+  [PASS] 满队列后仍完成结算，队列无滞留
+  [PASS] 最新现场（最后产生的探测副本）未被丢弃
+  [PASS] 镜像队列满不影响业务恢复
+
+== 场景⑧ 到期未收齐（宽限到期仍无实收者列为缺失） ==
+  配置: {"probe_start_s": 0.2, "probe_interval_s": 0.3, "probe_stop_s": 2.4, "switch_at_s": 1.0, "aging_s": 6.0, "garp_max": 2, "garp_interval_s": 0.5, "garp_start_offset_s": 0.0, "lose_first_garp": false, "mirror_enabled": true, "mirror_ports": ["p1_old", "p2_new"], "mirror_directions": ["ingress", "egress"], "mirror_copy_cap": 100, "mirror_loss_every_n": 3, "mirror_start_paused": false}
+  已创建 drill_id=4dd69dfb2d10，等待演练结束（约 4.2s）...
+  结束 status=completed 墙钟=4.4s 恢复=True 恢复耗时=0.1018s
+  GET /mirror -> 200 copies=22 received=15 missing=[3, 6, 9, 12, 15, 18, 21]
+  [PASS] 演练正常结束
+  [PASS] 无引擎异常事件
+  [PASS] 结果回显配置一致
+  [PASS] 结果包含镜像汇总
+  [PASS] 演练结束后的宽限到期已结算
+  [PASS] 存在有限的镜像收包宽限时间
+  [PASS] 确有到期仍未实收的副本
+  [PASS] 缺失编号数与到期未实收数一致
+  [PASS] 缺失编号原因为 missing_after_deadline
+  [PASS] 按每 N 份丢 1 份模拟隧道丢副本
+  [PASS] 探测端口画像列出缺失的探测副本（可查镜像口漏了哪些副本）
+  [PASS] 缺失的探测副本编号确实不在实收列表
+
 ==============================================================================
-汇总: 场景 4 个，断言 52 条，通过 52 条，失败 0 条
+汇总: 场景 8 个，断言 110 条，通过 110 条，失败 0 条
 自测结果: ✅ 全部通过

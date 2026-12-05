@@ -1,0 +1,2459 @@
+{
+  "drill": {
+    "drill_id": "c4f34613b011",
+    "status": "completed",
+    "config": {
+      "probe_start_s": 0.2,
+      "probe_interval_s": 0.3,
+      "probe_stop_s": 2.4,
+      "switch_at_s": 1.0,
+      "aging_s": 6.0,
+      "garp_max": 2,
+      "garp_interval_s": 0.5,
+      "garp_start_offset_s": 0.0,
+      "lose_first_garp": false,
+      "mirror_enabled": true,
+      "mirror_ports": [
+        "p1_old",
+        "p2_new"
+      ],
+      "mirror_directions": [
+        "ingress",
+        "egress"
+      ],
+      "mirror_copy_cap": 100,
+      "mirror_full_policy": "drop_oldest",
+      "mirror_start_paused": false,
+      "mirror_tx_interval_s": 0.0,
+      "mirror_loss_every_n": 3
+    },
+    "created_at": "2026-12-05T19:42:50.865154+00:00",
+    "finished_at": "2026-12-05T19:42:55.065710+00:00",
+    "elapsed_s": 4.2006,
+    "recovered": true,
+    "message": "已恢复：切换后第 4 号探测收到首个实收应答，距切换 0.101 秒",
+    "switch_actual_at_s": 0.9999,
+    "first_post_switch_probe_at_s": 1.1005,
+    "first_reply_at_s": 1.1011,
+    "recovery_probe_seq": 4,
+    "recovery_seconds_from_switch": 0.1012,
+    "recovery_seconds_from_first_probe": 0.0006,
+    "probes_total": 8,
+    "probes_after_switch": 5,
+    "probes_answered_after_switch": 5,
+    "lost_probes_before_recovery": 0,
+    "probes_unanswered_after_switch": 0,
+    "garp_quota": 2,
+    "garp_sent": 2,
+    "garp_delivered": 2,
+    "garp_lost": 0,
+    "mac_table": [
+      {
+        "mac": "02:00:00:00:00:01",
+        "port_id": "p2_new",
+        "port_label": "P2-新机侧",
+        "age_s": 2.0132,
+        "learn_count": 11
+      },
+      {
+        "mac": "02:10:00:00:00:0a",
+        "port_id": "p0_host",
+        "port_label": "P0-主机侧",
+        "age_s": 2.0135,
+        "learn_count": 8
+      }
+    ],
+    "events": [
+      {
+        "t_s": 0.0026,
+        "level": "info",
+        "event": "mirror_configured",
+        "detail": {
+          "ports": [
+            "p1_old",
+            "p2_new"
+          ],
+          "port_labels": {
+            "p1_old": "P1-旧机侧",
+            "p2_new": "P2-新机侧"
+          },
+          "directions": [
+            "ingress",
+            "egress"
+          ],
+          "cap": 100,
+          "full_policy": "drop_oldest",
+          "start_paused": false,
+          "receiver": "127.0.0.1:50546",
+          "note": "入方向=交换机端口实收帧；出方向=端口实际发出帧；副本经独立 UDP 隧道送达镜像接收端，可在结果中查得实收帧原文"
+        }
+      },
+      {
+        "t_s": 0.0027,
+        "level": "info",
+        "event": "drill_started",
+        "detail": {
+          "config": {
+            "probe_start_s": 0.2,
+            "probe_interval_s": 0.3,
+            "probe_stop_s": 2.4,
+            "switch_at_s": 1.0,
+            "aging_s": 6.0,
+            "garp_max": 2,
+            "garp_interval_s": 0.5,
+            "garp_start_offset_s": 0.0,
+            "lose_first_garp": false,
+            "mirror_enabled": true,
+            "mirror_ports": [
+              "p1_old",
+              "p2_new"
+            ],
+            "mirror_directions": [
+              "ingress",
+              "egress"
+            ],
+            "mirror_copy_cap": 100,
+            "mirror_full_policy": "drop_oldest",
+            "mirror_start_paused": false,
+            "mirror_tx_interval_s": 0.0,
+            "mirror_loss_every_n": 3
+          },
+          "identities": {
+            "virtual_mac": "02:00:00:00:00:01",
+            "virtual_ip": "192.168.10.1",
+            "host_mac": "02:10:00:00:00:0a",
+            "host_ip": "192.168.10.10"
+          },
+          "udp_endpoints": {
+            "host": "127.0.0.1:39636",
+            "old": "127.0.0.1:58335",
+            "new": "127.0.0.1:35008",
+            "p0_host": "127.0.0.1:33590",
+            "p1_old": "127.0.0.1:35106",
+            "p2_new": "127.0.0.1:38532",
+            "mirror_rx": "127.0.0.1:50546"
+          },
+          "transport": "本机 UDP 数据报承载完整 Ethernet II 帧字节；每个端口为独立临时 UDP 端点"
+        }
+      },
+      {
+        "t_s": 0.023,
+        "level": "info",
+        "event": "baseline_garp_sent",
+        "detail": {
+          "by": "old",
+          "frame_len": 42,
+          "note": "旧机初始在线，先发一份无偿 ARP 让交换机学到 VMAC->P1"
+        }
+      },
+      {
+        "t_s": 0.0232,
+        "level": "info",
+        "event": "mac_learned",
+        "detail": {
+          "mac": "02:00:00:00:00:01",
+          "port_id": "p1_old",
+          "port_label": "P1-旧机侧",
+          "ethertype": "0x0806",
+          "is_virtual_mac": true
+        }
+      },
+      {
+        "t_s": 0.0232,
+        "level": "info",
+        "event": "baseline_garp_received_on_switch",
+        "detail": {
+          "ingress": "p1_old",
+          "src_mac": "02:00:00:00:00:01"
+        }
+      },
+      {
+        "t_s": 0.0233,
+        "level": "info",
+        "event": "switch_flood_broadcast",
+        "detail": {
+          "dst_mac": "ff:ff:ff:ff:ff:ff",
+          "ingress": "p1_old",
+          "egress_ports": [
+            "p0_host",
+            "p2_new"
+          ]
+        }
+      },
+      {
+        "t_s": 0.0234,
+        "level": "info",
+        "event": "host_arp_learned",
+        "detail": {
+          "ip": "192.168.10.1",
+          "mac": "02:00:00:00:00:01",
+          "opcode": 1,
+          "note": "主机从（无偿）ARP 获知虚拟网关 MAC；两机共用同一 VMAC"
+        }
+      },
+      {
+        "t_s": 0.0235,
+        "level": "info",
+        "event": "mirror_copy_received",
+        "detail": {
+          "copy_id": 1,
+          "port_id": "p1_old",
+          "direction": "ingress",
+          "datagram_len": 58,
+          "frame_len": 42,
+          "frame_sha256": "a03b271e64e8b1979f482f872ab6b2f6ba3db152fc678dcd81527e4d1f37f7df"
+        }
+      },
+      {
+        "t_s": 0.0235,
+        "level": "info",
+        "event": "mirror_copy_received",
+        "detail": {
+          "copy_id": 2,
+          "port_id": "p2_new",
+          "direction": "egress",
+          "datagram_len": 58,
+          "frame_len": 42,
+          "frame_sha256": "a03b271e64e8b1979f482f872ab6b2f6ba3db152fc678dcd81527e4d1f37f7df"
+        }
+      },
+      {
+        "t_s": 0.2001,
+        "level": "info",
+        "event": "probe_sent",
+        "detail": {
+          "seq": 1,
+          "at_s": 0.1999,
+          "post_switch": false,
+          "frame_len": 58,
+          "dst_mac": "02:00:00:00:00:01",
+          "dst_ip": "192.168.10.1"
+        }
+      },
+      {
+        "t_s": 0.2002,
+        "level": "info",
+        "event": "mac_learned",
+        "detail": {
+          "mac": "02:10:00:00:00:0a",
+          "port_id": "p0_host",
+          "port_label": "P0-主机侧",
+          "ethertype": "0x0800",
+          "is_virtual_mac": false
+        }
+      },
+      {
+        "t_s": 0.2003,
+        "level": "info",
+        "event": "switch_forward",
+        "detail": {
+          "dst_mac": "02:00:00:00:00:01",
+          "ingress": "p0_host",
+          "egress_port": "p1_old",
+          "egress_label": "P1-旧机侧",
+          "mac_age_s": 0.1772
+        }
+      },
+      {
+        "t_s": 0.2004,
+        "level": "warning",
+        "event": "mirror_copy_simulated_lost",
+        "detail": {
+          "copy_id": 3,
+          "every_n": 3,
+          "note": "按 mirror_loss_every_n 模拟副本在镜像隧道内丢失，宽限到期将列为缺失"
+        }
+      },
+      {
+        "t_s": 0.2005,
+        "level": "info",
+        "event": "router_echo_reply",
+        "detail": {
+          "by": "old",
+          "seq": 1,
+          "frame_len": 58
+        }
+      },
+      {
+        "t_s": 0.2006,
+        "level": "info",
+        "event": "switch_forward",
+        "detail": {
+          "dst_mac": "02:10:00:00:00:0a",
+          "ingress": "p1_old",
+          "egress_port": "p0_host",
+          "egress_label": "P0-主机侧",
+          "mac_age_s": 0.0004
+        }
+      },
+      {
+        "t_s": 0.2007,
+        "level": "info",
+        "event": "probe_reply_received",
+        "detail": {
+          "seq": 1,
+          "reply_at_s": 0.2007,
+          "rtt_ms": 0.745,
+          "post_switch": false,
+          "switch_path": "forward:p1_old"
+        }
+      },
+      {
+        "t_s": 0.2008,
+        "level": "info",
+        "event": "mirror_copy_received",
+        "detail": {
+          "copy_id": 4,
+          "port_id": "p1_old",
+          "direction": "ingress",
+          "datagram_len": 74,
+          "frame_len": 58,
+          "frame_sha256": "2f40e1189b5bd7024f1d348f01ccaa3ce773d283727657ed145c171c4e7c1184"
+        }
+      },
+      {
+        "t_s": 0.5003,
+        "level": "info",
+        "event": "probe_sent",
+        "detail": {
+          "seq": 2,
+          "at_s": 0.5002,
+          "post_switch": false,
+          "frame_len": 58,
+          "dst_mac": "02:00:00:00:00:01",
+          "dst_ip": "192.168.10.1"
+        }
+      },
+      {
+        "t_s": 0.5006,
+        "level": "info",
+        "event": "switch_forward",
+        "detail": {
+          "dst_mac": "02:00:00:00:00:01",
+          "ingress": "p0_host",
+          "egress_port": "p1_old",
+          "egress_label": "P1-旧机侧",
+          "mac_age_s": 0.3
+        }
+      },
+      {
+        "t_s": 0.5007,
+        "level": "info",
+        "event": "router_echo_reply",
+        "detail": {
+          "by": "old",
+          "seq": 2,
+          "frame_len": 58
+        }
+      },
+      {
+        "t_s": 0.5008,
+        "level": "info",
+        "event": "mirror_copy_received",
+        "detail": {
+          "copy_id": 5,
+          "port_id": "p1_old",
+          "direction": "egress",
+          "datagram_len": 74,
+          "frame_len": 58,
+          "frame_sha256": "753168945cae471ed1da35248fc5a925bcd575aa9082a262a3130d3abe318d88"
+        }
+      },
+      {
+        "t_s": 0.5009,
+        "level": "info",
+        "event": "switch_forward",
+        "detail": {
+          "dst_mac": "02:10:00:00:00:0a",
+          "ingress": "p1_old",
+          "egress_port": "p0_host",
+          "egress_label": "P0-主机侧",
+          "mac_age_s": 0.0004
+        }
+      },
+      {
+        "t_s": 0.5009,
+        "level": "warning",
+        "event": "mirror_copy_simulated_lost",
+        "detail": {
+          "copy_id": 6,
+          "every_n": 3,
+          "note": "按 mirror_loss_every_n 模拟副本在镜像隧道内丢失，宽限到期将列为缺失"
+        }
+      },
+      {
+        "t_s": 0.5009,
+        "level": "info",
+        "event": "probe_reply_received",
+        "detail": {
+          "seq": 2,
+          "reply_at_s": 0.5009,
+          "rtt_ms": 0.783,
+          "post_switch": false,
+          "switch_path": "forward:p1_old"
+        }
+      },
+      {
+        "t_s": 0.7998,
+        "level": "info",
+        "event": "probe_sent",
+        "detail": {
+          "seq": 3,
+          "at_s": 0.7996,
+          "post_switch": false,
+          "frame_len": 58,
+          "dst_mac": "02:00:00:00:00:01",
+          "dst_ip": "192.168.10.1"
+        }
+      },
+      {
+        "t_s": 0.8,
+        "level": "info",
+        "event": "switch_forward",
+        "detail": {
+          "dst_mac": "02:00:00:00:00:01",
+          "ingress": "p0_host",
+          "egress_port": "p1_old",
+          "egress_label": "P1-旧机侧",
+          "mac_age_s": 0.2992
+        }
+      },
+      {
+        "t_s": 0.8001,
+        "level": "info",
+        "event": "router_echo_reply",
+        "detail": {
+          "by": "old",
+          "seq": 3,
+          "frame_len": 58
+        }
+      },
+      {
+        "t_s": 0.8002,
+        "level": "info",
+        "event": "mirror_copy_received",
+        "detail": {
+          "copy_id": 7,
+          "port_id": "p1_old",
+          "direction": "egress",
+          "datagram_len": 74,
+          "frame_len": 58,
+          "frame_sha256": "432da50ad7eb6579ea2a101689d466d7727e5d2e426c6369f95dc762e970978e"
+        }
+      },
+      {
+        "t_s": 0.8003,
+        "level": "info",
+        "event": "switch_forward",
+        "detail": {
+          "dst_mac": "02:10:00:00:00:0a",
+          "ingress": "p1_old",
+          "egress_port": "p0_host",
+          "egress_label": "P0-主机侧",
+          "mac_age_s": 0.0004
+        }
+      },
+      {
+        "t_s": 0.8004,
+        "level": "info",
+        "event": "probe_reply_received",
+        "detail": {
+          "seq": 3,
+          "reply_at_s": 0.8004,
+          "rtt_ms": 0.785,
+          "post_switch": false,
+          "switch_path": "forward:p1_old"
+        }
+      },
+      {
+        "t_s": 0.8005,
+        "level": "info",
+        "event": "mirror_copy_received",
+        "detail": {
+          "copy_id": 8,
+          "port_id": "p1_old",
+          "direction": "ingress",
+          "datagram_len": 74,
+          "frame_len": 58,
+          "frame_sha256": "8ff08fb477ab6500e638d8127da91cf50f1e8de25e8a17d696bebfd7cfaa671d"
+        }
+      },
+      {
+        "t_s": 0.9999,
+        "level": "warning",
+        "event": "switchover",
+        "detail": {
+          "configured_at_s": 1.0,
+          "actual_at_s": 0.9999,
+          "old_role": "旧路由器停止转发（对收到的帧不再应答）",
+          "new_role": "新路由器以同一虚拟 MAC/IP 接管",
+          "note": "交换机不会因旧机静默而清表：VMAC 仍指向 P1，直到新机 GARP 重新学习或表项老化"
+        }
+      },
+      {
+        "t_s": 1.0,
+        "level": "info",
+        "event": "garp_emitted",
+        "detail": {
+          "index": 1,
+          "sent_total": 1,
+          "quota": 2,
+          "frame_len": 42,
+          "by": "new"
+        }
+      },
+      {
+        "t_s": 1.0002,
+        "level": "warning",
+        "event": "mac_moved",
+        "detail": {
+          "mac": "02:00:00:00:00:01",
+          "old_port_id": "p1_old",
+          "old_port_label": "P1-旧机侧",
+          "new_port_id": "p2_new",
+          "new_port_label": "P2-新机侧",
+          "age_before_move_s": 0.1999,
+          "learn_count": 5,
+          "is_virtual_mac": true
+        }
+      },
+      {
+        "t_s": 1.0003,
+        "level": "info",
+        "event": "garp_delivered_to_switch",
+        "detail": {
+          "delivered_total": 1,
+          "ingress": "p2_new",
+          "src_mac": "02:00:00:00:00:01",
+          "note": "交换机已按源 MAC 处理该通告（学习/迁移见 mac_learned/mac_moved）"
+        }
+      },
+      {
+        "t_s": 1.0004,
+        "level": "info",
+        "event": "switch_flood_broadcast",
+        "detail": {
+          "dst_mac": "ff:ff:ff:ff:ff:ff",
+          "ingress": "p2_new",
+          "egress_ports": [
+            "p0_host",
+            "p1_old"
+          ]
+        }
+      },
+      {
+        "t_s": 1.0004,
+        "level": "warning",
+        "event": "mirror_copy_simulated_lost",
+        "detail": {
+          "copy_id": 9,
+          "every_n": 3,
+          "note": "按 mirror_loss_every_n 模拟副本在镜像隧道内丢失，宽限到期将列为缺失"
+        }
+      },
+      {
+        "t_s": 1.0006,
+        "level": "info",
+        "event": "mirror_copy_received",
+        "detail": {
+          "copy_id": 10,
+          "port_id": "p1_old",
+          "direction": "egress",
+          "datagram_len": 58,
+          "frame_len": 42,
+          "frame_sha256": "a03b271e64e8b1979f482f872ab6b2f6ba3db152fc678dcd81527e4d1f37f7df"
+        }
+      },
+      {
+        "t_s": 1.1006,
+        "level": "info",
+        "event": "probe_sent",
+        "detail": {
+          "seq": 4,
+          "at_s": 1.1005,
+          "post_switch": true,
+          "frame_len": 58,
+          "dst_mac": "02:00:00:00:00:01",
+          "dst_ip": "192.168.10.1"
+        }
+      },
+      {
+        "t_s": 1.1008,
+        "level": "info",
+        "event": "switch_forward",
+        "detail": {
+          "dst_mac": "02:00:00:00:00:01",
+          "ingress": "p0_host",
+          "egress_port": "p2_new",
+          "egress_label": "P2-新机侧",
+          "mac_age_s": 0.1005
+        }
+      },
+      {
+        "t_s": 1.1009,
+        "level": "info",
+        "event": "router_echo_reply",
+        "detail": {
+          "by": "new",
+          "seq": 4,
+          "frame_len": 58
+        }
+      },
+      {
+        "t_s": 1.1009,
+        "level": "info",
+        "event": "mirror_copy_received",
+        "detail": {
+          "copy_id": 11,
+          "port_id": "p2_new",
+          "direction": "egress",
+          "datagram_len": 74,
+          "frame_len": 58,
+          "frame_sha256": "846bdcd6378b47d383efa57d4d79d2f285df4e7a421320ef8a67f64080a0b3f7"
+        }
+      },
+      {
+        "t_s": 1.101,
+        "level": "info",
+        "event": "switch_forward",
+        "detail": {
+          "dst_mac": "02:10:00:00:00:0a",
+          "ingress": "p2_new",
+          "egress_port": "p0_host",
+          "egress_label": "P0-主机侧",
+          "mac_age_s": 0.0003
+        }
+      },
+      {
+        "t_s": 1.1011,
+        "level": "warning",
+        "event": "mirror_copy_simulated_lost",
+        "detail": {
+          "copy_id": 12,
+          "every_n": 3,
+          "note": "按 mirror_loss_every_n 模拟副本在镜像隧道内丢失，宽限到期将列为缺失"
+        }
+      },
+      {
+        "t_s": 1.1011,
+        "level": "info",
+        "event": "probe_reply_received",
+        "detail": {
+          "seq": 4,
+          "reply_at_s": 1.1011,
+          "rtt_ms": 0.632,
+          "post_switch": true,
+          "switch_path": "forward:p2_new"
+        }
+      },
+      {
+        "t_s": 1.1011,
+        "level": "success",
+        "event": "recovery_detected",
+        "detail": {
+          "recovery_seq": 4,
+          "first_reply_at_s": 1.1011,
+          "switch_actual_at_s": 0.9999,
+          "recovery_seconds_from_switch": 0.1012,
+          "recovery_seconds_from_first_probe": 0.0006,
+          "lost_probes_before_recovery": 0,
+          "switch_path": "forward:p2_new",
+          "message": "收到切换后首个匹配应答，虚拟网关业务恢复"
+        }
+      },
+      {
+        "t_s": 1.4,
+        "level": "info",
+        "event": "probe_sent",
+        "detail": {
+          "seq": 5,
+          "at_s": 1.3999,
+          "post_switch": true,
+          "frame_len": 58,
+          "dst_mac": "02:00:00:00:00:01",
+          "dst_ip": "192.168.10.1"
+        }
+      },
+      {
+        "t_s": 1.4002,
+        "level": "info",
+        "event": "switch_forward",
+        "detail": {
+          "dst_mac": "02:00:00:00:00:01",
+          "ingress": "p0_host",
+          "egress_port": "p2_new",
+          "egress_label": "P2-新机侧",
+          "mac_age_s": 0.2991
+        }
+      },
+      {
+        "t_s": 1.4003,
+        "level": "info",
+        "event": "router_echo_reply",
+        "detail": {
+          "by": "new",
+          "seq": 5,
+          "frame_len": 58
+        }
+      },
+      {
+        "t_s": 1.4003,
+        "level": "info",
+        "event": "mirror_copy_received",
+        "detail": {
+          "copy_id": 13,
+          "port_id": "p2_new",
+          "direction": "egress",
+          "datagram_len": 74,
+          "frame_len": 58,
+          "frame_sha256": "8f15cf8c10970170fbed2fe9a8e78cc5731fb0f31bd8335367afe8ed9c266346"
+        }
+      },
+      {
+        "t_s": 1.4004,
+        "level": "info",
+        "event": "switch_forward",
+        "detail": {
+          "dst_mac": "02:10:00:00:00:0a",
+          "ingress": "p2_new",
+          "egress_port": "p0_host",
+          "egress_label": "P0-主机侧",
+          "mac_age_s": 0.0004
+        }
+      },
+      {
+        "t_s": 1.4005,
+        "level": "info",
+        "event": "probe_reply_received",
+        "detail": {
+          "seq": 5,
+          "reply_at_s": 1.4005,
+          "rtt_ms": 0.641,
+          "post_switch": true,
+          "switch_path": "forward:p2_new"
+        }
+      },
+      {
+        "t_s": 1.4005,
+        "level": "info",
+        "event": "mirror_copy_received",
+        "detail": {
+          "copy_id": 14,
+          "port_id": "p2_new",
+          "direction": "ingress",
+          "datagram_len": 74,
+          "frame_len": 58,
+          "frame_sha256": "2c5b6ca857a0097135571846668a8ef094ca029eefe2df035f90baca5cbc9a68"
+        }
+      },
+      {
+        "t_s": 1.5004,
+        "level": "info",
+        "event": "garp_emitted",
+        "detail": {
+          "index": 2,
+          "sent_total": 2,
+          "quota": 2,
+          "frame_len": 42,
+          "by": "new"
+        }
+      },
+      {
+        "t_s": 1.5006,
+        "level": "info",
+        "event": "garp_delivered_to_switch",
+        "detail": {
+          "delivered_total": 2,
+          "ingress": "p2_new",
+          "src_mac": "02:00:00:00:00:01",
+          "note": "交换机已按源 MAC 处理该通告（学习/迁移见 mac_learned/mac_moved）"
+        }
+      },
+      {
+        "t_s": 1.5007,
+        "level": "info",
+        "event": "switch_flood_broadcast",
+        "detail": {
+          "dst_mac": "ff:ff:ff:ff:ff:ff",
+          "ingress": "p2_new",
+          "egress_ports": [
+            "p0_host",
+            "p1_old"
+          ]
+        }
+      },
+      {
+        "t_s": 1.5007,
+        "level": "warning",
+        "event": "mirror_copy_simulated_lost",
+        "detail": {
+          "copy_id": 15,
+          "every_n": 3,
+          "note": "按 mirror_loss_every_n 模拟副本在镜像隧道内丢失，宽限到期将列为缺失"
+        }
+      },
+      {
+        "t_s": 1.5009,
+        "level": "info",
+        "event": "mirror_copy_received",
+        "detail": {
+          "copy_id": 16,
+          "port_id": "p1_old",
+          "direction": "egress",
+          "datagram_len": 58,
+          "frame_len": 42,
+          "frame_sha256": "a03b271e64e8b1979f482f872ab6b2f6ba3db152fc678dcd81527e4d1f37f7df"
+        }
+      },
+      {
+        "t_s": 1.7003,
+        "level": "info",
+        "event": "probe_sent",
+        "detail": {
+          "seq": 6,
+          "at_s": 1.7001,
+          "post_switch": true,
+          "frame_len": 58,
+          "dst_mac": "02:00:00:00:00:01",
+          "dst_ip": "192.168.10.1"
+        }
+      },
+      {
+        "t_s": 1.7005,
+        "level": "info",
+        "event": "switch_forward",
+        "detail": {
+          "dst_mac": "02:00:00:00:00:01",
+          "ingress": "p0_host",
+          "egress_port": "p2_new",
+          "egress_label": "P2-新机侧",
+          "mac_age_s": 0.1998
+        }
+      },
+      {
+        "t_s": 1.7006,
+        "level": "info",
+        "event": "router_echo_reply",
+        "detail": {
+          "by": "new",
+          "seq": 6,
+          "frame_len": 58
+        }
+      },
+      {
+        "t_s": 1.7006,
+        "level": "info",
+        "event": "mirror_copy_received",
+        "detail": {
+          "copy_id": 17,
+          "port_id": "p2_new",
+          "direction": "egress",
+          "datagram_len": 74,
+          "frame_len": 58,
+          "frame_sha256": "8addffed00f92f2b3010a69c01a9ccd351f0e2c64b6dad0e6efc8fabc2d158aa"
+        }
+      },
+      {
+        "t_s": 1.7007,
+        "level": "info",
+        "event": "switch_forward",
+        "detail": {
+          "dst_mac": "02:10:00:00:00:0a",
+          "ingress": "p2_new",
+          "egress_port": "p0_host",
+          "egress_label": "P0-主机侧",
+          "mac_age_s": 0.0004
+        }
+      },
+      {
+        "t_s": 1.7008,
+        "level": "warning",
+        "event": "mirror_copy_simulated_lost",
+        "detail": {
+          "copy_id": 18,
+          "every_n": 3,
+          "note": "按 mirror_loss_every_n 模拟副本在镜像隧道内丢失，宽限到期将列为缺失"
+        }
+      },
+      {
+        "t_s": 1.7008,
+        "level": "info",
+        "event": "probe_reply_received",
+        "detail": {
+          "seq": 6,
+          "reply_at_s": 1.7008,
+          "rtt_ms": 0.642,
+          "post_switch": true,
+          "switch_path": "forward:p2_new"
+        }
+      },
+      {
+        "t_s": 1.9998,
+        "level": "info",
+        "event": "probe_sent",
+        "detail": {
+          "seq": 7,
+          "at_s": 1.9996,
+          "post_switch": true,
+          "frame_len": 58,
+          "dst_mac": "02:00:00:00:00:01",
+          "dst_ip": "192.168.10.1"
+        }
+      },
+      {
+        "t_s": 1.9999,
+        "level": "info",
+        "event": "switch_forward",
+        "detail": {
+          "dst_mac": "02:00:00:00:00:01",
+          "ingress": "p0_host",
+          "egress_port": "p2_new",
+          "egress_label": "P2-新机侧",
+          "mac_age_s": 0.2992
+        }
+      },
+      {
+        "t_s": 2.0001,
+        "level": "info",
+        "event": "router_echo_reply",
+        "detail": {
+          "by": "new",
+          "seq": 7,
+          "frame_len": 58
+        }
+      },
+      {
+        "t_s": 2.0001,
+        "level": "info",
+        "event": "mirror_copy_received",
+        "detail": {
+          "copy_id": 19,
+          "port_id": "p2_new",
+          "direction": "egress",
+          "datagram_len": 74,
+          "frame_len": 58,
+          "frame_sha256": "8aba0c9f6644b5fa7d87a5f73e204de891a8237ccf6a53ec7ed128435f40f5ee"
+        }
+      },
+      {
+        "t_s": 2.0002,
+        "level": "info",
+        "event": "switch_forward",
+        "detail": {
+          "dst_mac": "02:10:00:00:00:0a",
+          "ingress": "p2_new",
+          "egress_port": "p0_host",
+          "egress_label": "P0-主机侧",
+          "mac_age_s": 0.0003
+        }
+      },
+      {
+        "t_s": 2.0003,
+        "level": "info",
+        "event": "probe_reply_received",
+        "detail": {
+          "seq": 7,
+          "reply_at_s": 2.0003,
+          "rtt_ms": 0.628,
+          "post_switch": true,
+          "switch_path": "forward:p2_new"
+        }
+      },
+      {
+        "t_s": 2.0003,
+        "level": "info",
+        "event": "mirror_copy_received",
+        "detail": {
+          "copy_id": 20,
+          "port_id": "p2_new",
+          "direction": "ingress",
+          "datagram_len": 74,
+          "frame_len": 58,
+          "frame_sha256": "ecd27ac4852c2c4e8b464e73865c8eb7bf71b9eacbf594d9abb32892af152994"
+        }
+      },
+      {
+        "t_s": 2.3004,
+        "level": "info",
+        "event": "probe_sent",
+        "detail": {
+          "seq": 8,
+          "at_s": 2.3003,
+          "post_switch": true,
+          "frame_len": 58,
+          "dst_mac": "02:00:00:00:00:01",
+          "dst_ip": "192.168.10.1"
+        }
+      },
+      {
+        "t_s": 2.3006,
+        "level": "info",
+        "event": "switch_forward",
+        "detail": {
+          "dst_mac": "02:00:00:00:00:01",
+          "ingress": "p0_host",
+          "egress_port": "p2_new",
+          "egress_label": "P2-新机侧",
+          "mac_age_s": 0.3004
+        }
+      },
+      {
+        "t_s": 2.3006,
+        "level": "warning",
+        "event": "mirror_copy_simulated_lost",
+        "detail": {
+          "copy_id": 21,
+          "every_n": 3,
+          "note": "按 mirror_loss_every_n 模拟副本在镜像隧道内丢失，宽限到期将列为缺失"
+        }
+      },
+      {
+        "t_s": 2.3007,
+        "level": "info",
+        "event": "router_echo_reply",
+        "detail": {
+          "by": "new",
+          "seq": 8,
+          "frame_len": 58
+        }
+      },
+      {
+        "t_s": 2.3008,
+        "level": "info",
+        "event": "switch_forward",
+        "detail": {
+          "dst_mac": "02:10:00:00:00:0a",
+          "ingress": "p2_new",
+          "egress_port": "p0_host",
+          "egress_label": "P0-主机侧",
+          "mac_age_s": 0.0003
+        }
+      },
+      {
+        "t_s": 2.3008,
+        "level": "info",
+        "event": "probe_reply_received",
+        "detail": {
+          "seq": 8,
+          "reply_at_s": 2.3008,
+          "rtt_ms": 0.574,
+          "post_switch": true,
+          "switch_path": "forward:p2_new"
+        }
+      },
+      {
+        "t_s": 2.3009,
+        "level": "info",
+        "event": "mirror_copy_received",
+        "detail": {
+          "copy_id": 22,
+          "port_id": "p2_new",
+          "direction": "ingress",
+          "datagram_len": 74,
+          "frame_len": 58,
+          "frame_sha256": "0a8ba02761b5013d08a0c40458a0a0acd2abe678402b233fde66d8b0169e0265"
+        }
+      },
+      {
+        "t_s": 3.4,
+        "level": "info",
+        "event": "mirror_drain_started",
+        "detail": {
+          "queued": 0,
+          "grace_s": 0.8,
+          "deadline_at_s": 4.1999,
+          "note": "演练结束，镜像队列开始排空并在宽限期内收包；到期未实收即列为缺失"
+        }
+      },
+      {
+        "t_s": 4.2005,
+        "level": "info",
+        "event": "mirror_finalized",
+        "detail": {
+          "received": 15,
+          "missing_after_deadline": 7,
+          "missing_copy_ids": [
+            3,
+            6,
+            9,
+            12,
+            15,
+            18,
+            21
+          ],
+          "grace_deadline_at_s": 4.1999,
+          "note": "收包宽限到期：未实收副本列为缺失；后续查询沿用本次结算结果"
+        }
+      },
+      {
+        "t_s": 4.2007,
+        "level": "info",
+        "event": "drill_completed",
+        "detail": {
+          "recovered": true,
+          "recovery_seconds_from_switch": 0.1012,
+          "probes_total": 8,
+          "probes_after_switch": 5,
+          "probes_answered_after_switch": 5,
+          "probes_unanswered_after_switch": 0,
+          "mirror": {
+            "copies_created": 22,
+            "queued": 0,
+            "received": 15,
+            "invalid_receipts": 0,
+            "dropped_paused": 0
+          },
+          "message": "已恢复：切换后第 4 号探测收到首个实收应答，距切换 0.101 秒"
+        }
+      }
+    ],
+    "probes": [
+      {
+        "seq": 1,
+        "sent_at_s": 0.1999,
+        "post_switch": false,
+        "switch_path": "forward:p1_old",
+        "reply_at_s": 0.2007,
+        "answered": true
+      },
+      {
+        "seq": 2,
+        "sent_at_s": 0.5002,
+        "post_switch": false,
+        "switch_path": "forward:p1_old",
+        "reply_at_s": 0.5009,
+        "answered": true
+      },
+      {
+        "seq": 3,
+        "sent_at_s": 0.7996,
+        "post_switch": false,
+        "switch_path": "forward:p1_old",
+        "reply_at_s": 0.8004,
+        "answered": true
+      },
+      {
+        "seq": 4,
+        "sent_at_s": 1.1005,
+        "post_switch": true,
+        "switch_path": "forward:p2_new",
+        "reply_at_s": 1.1011,
+        "answered": true
+      },
+      {
+        "seq": 5,
+        "sent_at_s": 1.3999,
+        "post_switch": true,
+        "switch_path": "forward:p2_new",
+        "reply_at_s": 1.4005,
+        "answered": true
+      },
+      {
+        "seq": 6,
+        "sent_at_s": 1.7001,
+        "post_switch": true,
+        "switch_path": "forward:p2_new",
+        "reply_at_s": 1.7008,
+        "answered": true
+      },
+      {
+        "seq": 7,
+        "sent_at_s": 1.9996,
+        "post_switch": true,
+        "switch_path": "forward:p2_new",
+        "reply_at_s": 2.0003,
+        "answered": true
+      },
+      {
+        "seq": 8,
+        "sent_at_s": 2.3003,
+        "post_switch": true,
+        "switch_path": "forward:p2_new",
+        "reply_at_s": 2.3008,
+        "answered": true
+      }
+    ],
+    "mirror": {
+      "enabled": true,
+      "ports": [
+        "p1_old",
+        "p2_new"
+      ],
+      "directions": [
+        "ingress",
+        "egress"
+      ],
+      "full_policy": "drop_oldest",
+      "cap": 100,
+      "tx_interval_s": 0.0,
+      "loss_every_n": 3,
+      "queue_depth": 0,
+      "copies_created": 22,
+      "requested_directions_note": "入方向以交换机端口实收帧为准；出方向以交换机端口实际发出为准",
+      "start_paused": false,
+      "paused": false,
+      "pause_count": 0,
+      "resume_count": 0,
+      "delivered": 22,
+      "received": 15,
+      "pending": 7,
+      "dropped_paused": 0,
+      "dropped_queue_full": 0,
+      "replaced_older": 0,
+      "replaced_by_newer": 0,
+      "invalid_receipts": 0,
+      "simulated_mirror_loss": 7,
+      "grace_s": 0.8,
+      "drain_started_at_s": 3.3999,
+      "grace_deadline_at_s": 4.1999,
+      "finalized": true,
+      "finalized_at_s": 4.200489974988159,
+      "missing_copy_ids": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21
+      ],
+      "received_copy_ids": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        16,
+        17,
+        19,
+        20,
+        22
+      ],
+      "missing_reasons": {
+        "3": "missing_after_deadline",
+        "6": "missing_after_deadline",
+        "9": "missing_after_deadline",
+        "12": "missing_after_deadline",
+        "15": "missing_after_deadline",
+        "18": "missing_after_deadline",
+        "21": "missing_after_deadline"
+      },
+      "matched_probe_ports": [
+        {
+          "probe_seq": 2,
+          "copy_id": 5,
+          "port_id": "p1_old",
+          "port_label": "P1-旧机侧",
+          "direction": "egress",
+          "direction_label": "出方向(端口实际发出)",
+          "received_at_s": 0.5007,
+          "frame_desc": "ICMP 探测 seq=2 192.168.10.10 -> 192.168.10.1"
+        },
+        {
+          "probe_seq": 3,
+          "copy_id": 7,
+          "port_id": "p1_old",
+          "port_label": "P1-旧机侧",
+          "direction": "egress",
+          "direction_label": "出方向(端口实际发出)",
+          "received_at_s": 0.8002,
+          "frame_desc": "ICMP 探测 seq=3 192.168.10.10 -> 192.168.10.1"
+        },
+        {
+          "probe_seq": 4,
+          "copy_id": 11,
+          "port_id": "p2_new",
+          "port_label": "P2-新机侧",
+          "direction": "egress",
+          "direction_label": "出方向(端口实际发出)",
+          "received_at_s": 1.1009,
+          "frame_desc": "ICMP 探测 seq=4 192.168.10.10 -> 192.168.10.1"
+        },
+        {
+          "probe_seq": 5,
+          "copy_id": 13,
+          "port_id": "p2_new",
+          "port_label": "P2-新机侧",
+          "direction": "egress",
+          "direction_label": "出方向(端口实际发出)",
+          "received_at_s": 1.4003,
+          "frame_desc": "ICMP 探测 seq=5 192.168.10.10 -> 192.168.10.1"
+        },
+        {
+          "probe_seq": 6,
+          "copy_id": 17,
+          "port_id": "p2_new",
+          "port_label": "P2-新机侧",
+          "direction": "egress",
+          "direction_label": "出方向(端口实际发出)",
+          "received_at_s": 1.7006,
+          "frame_desc": "ICMP 探测 seq=6 192.168.10.10 -> 192.168.10.1"
+        },
+        {
+          "probe_seq": 7,
+          "copy_id": 19,
+          "port_id": "p2_new",
+          "port_label": "P2-新机侧",
+          "direction": "egress",
+          "direction_label": "出方向(端口实际发出)",
+          "received_at_s": 2.0001,
+          "frame_desc": "ICMP 探测 seq=7 192.168.10.10 -> 192.168.10.1"
+        }
+      ],
+      "missing_probe_copies": [
+        {
+          "probe_seq": 1,
+          "copy_id": 3,
+          "port_id": "p1_old",
+          "port_label": "P1-旧机侧",
+          "direction": "egress",
+          "direction_label": "出方向(端口实际发出)",
+          "status": "missing_after_deadline",
+          "reason": "演练结束后收包宽限到期仍未实收"
+        },
+        {
+          "probe_seq": 8,
+          "copy_id": 21,
+          "port_id": "p2_new",
+          "port_label": "P2-新机侧",
+          "direction": "egress",
+          "direction_label": "出方向(端口实际发出)",
+          "status": "missing_after_deadline",
+          "reason": "演练结束后收包宽限到期仍未实收"
+        }
+      ],
+      "copies": [
+        {
+          "copy_id": 1,
+          "port_id": "p1_old",
+          "port_label": "P1-旧机侧",
+          "direction": "ingress",
+          "frame_kind": "garp",
+          "frame_desc": "无偿ARP 02:00:00:00:00:01 -> 192.168.10.1",
+          "created_at_s": 0.0232,
+          "dst_mac": "ff:ff:ff:ff:ff:ff",
+          "src_mac": "02:00:00:00:00:01",
+          "frame_len": 42,
+          "queued_at_s": 0.0232,
+          "delivered_at_s": 0.0233,
+          "drain_started_at_s": null,
+          "received_at_s": 0.0234,
+          "received_datagram_len": 58,
+          "received_frame_len": 42,
+          "received_frame_sha256": "a03b271e64e8b1979f482f872ab6b2f6ba3db152fc678dcd81527e4d1f37f7df",
+          "raw_frame_hex": "ffffffffffff02000000000108060001080006040001020000000001c0a80a01000000000000c0a80a01",
+          "status": "received",
+          "source": null
+        },
+        {
+          "copy_id": 2,
+          "port_id": "p2_new",
+          "port_label": "P2-新机侧",
+          "direction": "egress",
+          "frame_kind": "garp",
+          "frame_desc": "无偿ARP 02:00:00:00:00:01 -> 192.168.10.1",
+          "created_at_s": 0.0233,
+          "dst_mac": "ff:ff:ff:ff:ff:ff",
+          "src_mac": "02:00:00:00:00:01",
+          "frame_len": 42,
+          "queued_at_s": 0.0233,
+          "delivered_at_s": 0.0235,
+          "drain_started_at_s": null,
+          "received_at_s": 0.0235,
+          "received_datagram_len": 58,
+          "received_frame_len": 42,
+          "received_frame_sha256": "a03b271e64e8b1979f482f872ab6b2f6ba3db152fc678dcd81527e4d1f37f7df",
+          "raw_frame_hex": "ffffffffffff02000000000108060001080006040001020000000001c0a80a01000000000000c0a80a01",
+          "status": "received",
+          "source": null
+        },
+        {
+          "copy_id": 3,
+          "port_id": "p1_old",
+          "port_label": "P1-旧机侧",
+          "direction": "egress",
+          "frame_kind": "probe_icmp",
+          "frame_desc": "ICMP 探测 seq=1 192.168.10.10 -> 192.168.10.1",
+          "created_at_s": 0.2003,
+          "dst_mac": "02:00:00:00:00:01",
+          "src_mac": "02:10:00:00:00:0a",
+          "frame_len": 58,
+          "queued_at_s": 0.2003,
+          "delivered_at_s": 0.2004,
+          "drain_started_at_s": null,
+          "received_at_s": null,
+          "received_datagram_len": null,
+          "received_frame_len": null,
+          "received_frame_sha256": null,
+          "raw_frame_hex": null,
+          "status": "missing_after_deadline",
+          "source": "simulated_mirror_loss"
+        },
+        {
+          "copy_id": 4,
+          "port_id": "p1_old",
+          "port_label": "P1-旧机侧",
+          "direction": "ingress",
+          "frame_kind": "icmp_reply",
+          "frame_desc": "ICMP 应答 seq=1 192.168.10.1 -> 192.168.10.10",
+          "created_at_s": 0.2006,
+          "dst_mac": "02:10:00:00:00:0a",
+          "src_mac": "02:00:00:00:00:01",
+          "frame_len": 58,
+          "queued_at_s": 0.2006,
+          "delivered_at_s": 0.2007,
+          "drain_started_at_s": null,
+          "received_at_s": 0.2007,
+          "received_datagram_len": 74,
+          "received_frame_len": 58,
+          "received_frame_sha256": "2f40e1189b5bd7024f1d348f01ccaa3ce773d283727657ed145c171c4e7c1184",
+          "raw_frame_hex": "02100000000a02000000000108004500002c5647000040018f2ec0a80a01c0a80a0a000083a6564700014756504e0000000141035466f8fc0005",
+          "status": "received",
+          "source": null
+        },
+        {
+          "copy_id": 5,
+          "port_id": "p1_old",
+          "port_label": "P1-旧机侧",
+          "direction": "egress",
+          "frame_kind": "probe_icmp",
+          "frame_desc": "ICMP 探测 seq=2 192.168.10.10 -> 192.168.10.1",
+          "created_at_s": 0.5005,
+          "dst_mac": "02:00:00:00:00:01",
+          "src_mac": "02:10:00:00:00:0a",
+          "frame_len": 58,
+          "queued_at_s": 0.5005,
+          "delivered_at_s": 0.5006,
+          "drain_started_at_s": null,
+          "received_at_s": 0.5007,
+          "received_datagram_len": 74,
+          "received_frame_len": 58,
+          "received_frame_sha256": "753168945cae471ed1da35248fc5a925bcd575aa9082a262a3130d3abe318d88",
+          "raw_frame_hex": "02000000000102100000000a08004500002c5647000040018f2ec0a80a0ac0a80a01080053f1564700024756504e00000002410354695fcfc0e2",
+          "status": "received",
+          "source": null
+        },
+        {
+          "copy_id": 6,
+          "port_id": "p1_old",
+          "port_label": "P1-旧机侧",
+          "direction": "ingress",
+          "frame_kind": "icmp_reply",
+          "frame_desc": "ICMP 应答 seq=2 192.168.10.1 -> 192.168.10.10",
+          "created_at_s": 0.5008,
+          "dst_mac": "02:10:00:00:00:0a",
+          "src_mac": "02:00:00:00:00:01",
+          "frame_len": 58,
+          "queued_at_s": 0.5008,
+          "delivered_at_s": 0.5009,
+          "drain_started_at_s": null,
+          "received_at_s": null,
+          "received_datagram_len": null,
+          "received_frame_len": null,
+          "received_frame_sha256": null,
+          "raw_frame_hex": null,
+          "status": "missing_after_deadline",
+          "source": "simulated_mirror_loss"
+        },
+        {
+          "copy_id": 7,
+          "port_id": "p1_old",
+          "port_label": "P1-旧机侧",
+          "direction": "egress",
+          "frame_kind": "probe_icmp",
+          "frame_desc": "ICMP 探测 seq=3 192.168.10.10 -> 192.168.10.1",
+          "created_at_s": 0.8,
+          "dst_mac": "02:00:00:00:00:01",
+          "src_mac": "02:10:00:00:00:0a",
+          "frame_len": 58,
+          "queued_at_s": 0.8,
+          "delivered_at_s": 0.8001,
+          "drain_started_at_s": null,
+          "received_at_s": 0.8002,
+          "received_datagram_len": 74,
+          "received_frame_len": 58,
+          "received_frame_sha256": "432da50ad7eb6579ea2a101689d466d7727e5d2e426c6369f95dc762e970978e",
+          "raw_frame_hex": "02000000000102100000000a08004500002c5647000040018f2ec0a80a0ac0a80a010800c73d564700034756504e000000034103546bc52ae836",
+          "status": "received",
+          "source": null
+        },
+        {
+          "copy_id": 8,
+          "port_id": "p1_old",
+          "port_label": "P1-旧机侧",
+          "direction": "ingress",
+          "frame_kind": "icmp_reply",
+          "frame_desc": "ICMP 应答 seq=3 192.168.10.1 -> 192.168.10.10",
+          "created_at_s": 0.8003,
+          "dst_mac": "02:10:00:00:00:0a",
+          "src_mac": "02:00:00:00:00:01",
+          "frame_len": 58,
+          "queued_at_s": 0.8003,
+          "delivered_at_s": 0.8004,
+          "drain_started_at_s": null,
+          "received_at_s": 0.8004,
+          "received_datagram_len": 74,
+          "received_frame_len": 58,
+          "received_frame_sha256": "8ff08fb477ab6500e638d8127da91cf50f1e8de25e8a17d696bebfd7cfaa671d",
+          "raw_frame_hex": "02100000000a02000000000108004500002c5647000040018f2ec0a80a01c0a80a0a0000cf3d564700034756504e000000034103546bc52ae836",
+          "status": "received",
+          "source": null
+        },
+        {
+          "copy_id": 9,
+          "port_id": "p2_new",
+          "port_label": "P2-新机侧",
+          "direction": "ingress",
+          "frame_kind": "garp",
+          "frame_desc": "无偿ARP 02:00:00:00:00:01 -> 192.168.10.1",
+          "created_at_s": 1.0002,
+          "dst_mac": "ff:ff:ff:ff:ff:ff",
+          "src_mac": "02:00:00:00:00:01",
+          "frame_len": 42,
+          "queued_at_s": 1.0002,
+          "delivered_at_s": 1.0004,
+          "drain_started_at_s": null,
+          "received_at_s": null,
+          "received_datagram_len": null,
+          "received_frame_len": null,
+          "received_frame_sha256": null,
+          "raw_frame_hex": null,
+          "status": "missing_after_deadline",
+          "source": "simulated_mirror_loss"
+        },
+        {
+          "copy_id": 10,
+          "port_id": "p1_old",
+          "port_label": "P1-旧机侧",
+          "direction": "egress",
+          "frame_kind": "garp",
+          "frame_desc": "无偿ARP 02:00:00:00:00:01 -> 192.168.10.1",
+          "created_at_s": 1.0003,
+          "dst_mac": "ff:ff:ff:ff:ff:ff",
+          "src_mac": "02:00:00:00:00:01",
+          "frame_len": 42,
+          "queued_at_s": 1.0003,
+          "delivered_at_s": 1.0005,
+          "drain_started_at_s": null,
+          "received_at_s": 1.0005,
+          "received_datagram_len": 58,
+          "received_frame_len": 42,
+          "received_frame_sha256": "a03b271e64e8b1979f482f872ab6b2f6ba3db152fc678dcd81527e4d1f37f7df",
+          "raw_frame_hex": "ffffffffffff02000000000108060001080006040001020000000001c0a80a01000000000000c0a80a01",
+          "status": "received",
+          "source": null
+        },
+        {
+          "copy_id": 11,
+          "port_id": "p2_new",
+          "port_label": "P2-新机侧",
+          "direction": "egress",
+          "frame_kind": "probe_icmp",
+          "frame_desc": "ICMP 探测 seq=4 192.168.10.10 -> 192.168.10.1",
+          "created_at_s": 1.1007,
+          "dst_mac": "02:00:00:00:00:01",
+          "src_mac": "02:10:00:00:00:0a",
+          "frame_len": 58,
+          "queued_at_s": 1.1007,
+          "delivered_at_s": 1.1008,
+          "drain_started_at_s": null,
+          "received_at_s": 1.1009,
+          "received_datagram_len": 74,
+          "received_frame_len": 58,
+          "received_frame_sha256": "846bdcd6378b47d383efa57d4d79d2f285df4e7a421320ef8a67f64080a0b3f7",
+          "raw_frame_hex": "02000000000102100000000a08004500002c5647000040018f2ec0a80a0ac0a80a0108000ecc564700044756504e000000044103546e2d3a3894",
+          "status": "received",
+          "source": null
+        },
+        {
+          "copy_id": 12,
+          "port_id": "p2_new",
+          "port_label": "P2-新机侧",
+          "direction": "ingress",
+          "frame_kind": "icmp_reply",
+          "frame_desc": "ICMP 应答 seq=4 192.168.10.1 -> 192.168.10.10",
+          "created_at_s": 1.101,
+          "dst_mac": "02:10:00:00:00:0a",
+          "src_mac": "02:00:00:00:00:01",
+          "frame_len": 58,
+          "queued_at_s": 1.101,
+          "delivered_at_s": 1.1011,
+          "drain_started_at_s": null,
+          "received_at_s": null,
+          "received_datagram_len": null,
+          "received_frame_len": null,
+          "received_frame_sha256": null,
+          "raw_frame_hex": null,
+          "status": "missing_after_deadline",
+          "source": "simulated_mirror_loss"
+        },
+        {
+          "copy_id": 13,
+          "port_id": "p2_new",
+          "port_label": "P2-新机侧",
+          "direction": "egress",
+          "frame_kind": "probe_icmp",
+          "frame_desc": "ICMP 探测 seq=5 192.168.10.10 -> 192.168.10.1",
+          "created_at_s": 1.4001,
+          "dst_mac": "02:00:00:00:00:01",
+          "src_mac": "02:10:00:00:00:0a",
+          "frame_len": 58,
+          "queued_at_s": 1.4001,
+          "delivered_at_s": 1.4002,
+          "drain_started_at_s": null,
+          "received_at_s": 1.4003,
+          "received_datagram_len": 74,
+          "received_frame_len": 58,
+          "received_frame_sha256": "8f15cf8c10970170fbed2fe9a8e78cc5731fb0f31bd8335367afe8ed9c266346",
+          "raw_frame_hex": "02000000000102100000000a08004500002c5647000040018f2ec0a80a0ac0a80a010800cc0c564700054756504e000000054103547092661623",
+          "status": "received",
+          "source": null
+        },
+        {
+          "copy_id": 14,
+          "port_id": "p2_new",
+          "port_label": "P2-新机侧",
+          "direction": "ingress",
+          "frame_kind": "icmp_reply",
+          "frame_desc": "ICMP 应答 seq=5 192.168.10.1 -> 192.168.10.10",
+          "created_at_s": 1.4004,
+          "dst_mac": "02:10:00:00:00:0a",
+          "src_mac": "02:00:00:00:00:01",
+          "frame_len": 58,
+          "queued_at_s": 1.4004,
+          "delivered_at_s": 1.4005,
+          "drain_started_at_s": null,
+          "received_at_s": 1.4005,
+          "received_datagram_len": 74,
+          "received_frame_len": 58,
+          "received_frame_sha256": "2c5b6ca857a0097135571846668a8ef094ca029eefe2df035f90baca5cbc9a68",
+          "raw_frame_hex": "02100000000a02000000000108004500002c5647000040018f2ec0a80a01c0a80a0a0000d40c564700054756504e000000054103547092661623",
+          "status": "received",
+          "source": null
+        },
+        {
+          "copy_id": 15,
+          "port_id": "p2_new",
+          "port_label": "P2-新机侧",
+          "direction": "ingress",
+          "frame_kind": "garp",
+          "frame_desc": "无偿ARP 02:00:00:00:00:01 -> 192.168.10.1",
+          "created_at_s": 1.5006,
+          "dst_mac": "ff:ff:ff:ff:ff:ff",
+          "src_mac": "02:00:00:00:00:01",
+          "frame_len": 42,
+          "queued_at_s": 1.5006,
+          "delivered_at_s": 1.5007,
+          "drain_started_at_s": null,
+          "received_at_s": null,
+          "received_datagram_len": null,
+          "received_frame_len": null,
+          "received_frame_sha256": null,
+          "raw_frame_hex": null,
+          "status": "missing_after_deadline",
+          "source": "simulated_mirror_loss"
+        },
+        {
+          "copy_id": 16,
+          "port_id": "p1_old",
+          "port_label": "P1-旧机侧",
+          "direction": "egress",
+          "frame_kind": "garp",
+          "frame_desc": "无偿ARP 02:00:00:00:00:01 -> 192.168.10.1",
+          "created_at_s": 1.5007,
+          "dst_mac": "ff:ff:ff:ff:ff:ff",
+          "src_mac": "02:00:00:00:00:01",
+          "frame_len": 42,
+          "queued_at_s": 1.5007,
+          "delivered_at_s": 1.5008,
+          "drain_started_at_s": null,
+          "received_at_s": 1.5008,
+          "received_datagram_len": 58,
+          "received_frame_len": 42,
+          "received_frame_sha256": "a03b271e64e8b1979f482f872ab6b2f6ba3db152fc678dcd81527e4d1f37f7df",
+          "raw_frame_hex": "ffffffffffff02000000000108060001080006040001020000000001c0a80a01000000000000c0a80a01",
+          "status": "received",
+          "source": null
+        },
+        {
+          "copy_id": 17,
+          "port_id": "p2_new",
+          "port_label": "P2-新机侧",
+          "direction": "egress",
+          "frame_kind": "probe_icmp",
+          "frame_desc": "ICMP 探测 seq=6 192.168.10.10 -> 192.168.10.1",
+          "created_at_s": 1.7004,
+          "dst_mac": "02:00:00:00:00:01",
+          "src_mac": "02:10:00:00:00:0a",
+          "frame_len": 58,
+          "queued_at_s": 1.7004,
+          "delivered_at_s": 1.7005,
+          "drain_started_at_s": null,
+          "received_at_s": 1.7006,
+          "received_datagram_len": 74,
+          "received_frame_len": 58,
+          "received_frame_sha256": "8addffed00f92f2b3010a69c01a9ccd351f0e2c64b6dad0e6efc8fabc2d158aa",
+          "raw_frame_hex": "02000000000102100000000a08004500002c5647000040018f2ec0a80a0ac0a80a010800c2e9564700064756504e0000000641035472f961b846",
+          "status": "received",
+          "source": null
+        },
+        {
+          "copy_id": 18,
+          "port_id": "p2_new",
+          "port_label": "P2-新机侧",
+          "direction": "ingress",
+          "frame_kind": "icmp_reply",
+          "frame_desc": "ICMP 应答 seq=6 192.168.10.1 -> 192.168.10.10",
+          "created_at_s": 1.7007,
+          "dst_mac": "02:10:00:00:00:0a",
+          "src_mac": "02:00:00:00:00:01",
+          "frame_len": 58,
+          "queued_at_s": 1.7007,
+          "delivered_at_s": 1.7008,
+          "drain_started_at_s": null,
+          "received_at_s": null,
+          "received_datagram_len": null,
+          "received_frame_len": null,
+          "received_frame_sha256": null,
+          "raw_frame_hex": null,
+          "status": "missing_after_deadline",
+          "source": "simulated_mirror_loss"
+        },
+        {
+          "copy_id": 19,
+          "port_id": "p2_new",
+          "port_label": "P2-新机侧",
+          "direction": "egress",
+          "frame_kind": "probe_icmp",
+          "frame_desc": "ICMP 探测 seq=7 192.168.10.10 -> 192.168.10.1",
+          "created_at_s": 1.9999,
+          "dst_mac": "02:00:00:00:00:01",
+          "src_mac": "02:10:00:00:00:0a",
+          "frame_len": 58,
+          "queued_at_s": 1.9999,
+          "delivered_at_s": 2.0,
+          "drain_started_at_s": null,
+          "received_at_s": 2.0001,
+          "received_datagram_len": 74,
+          "received_frame_len": 58,
+          "received_frame_sha256": "8aba0c9f6644b5fa7d87a5f73e204de891a8237ccf6a53ec7ed128435f40f5ee",
+          "raw_frame_hex": "02000000000102100000000a08004500002c5647000040018f2ec0a80a0ac0a80a0108009f91564700074756504e00000007410354755ebf763c",
+          "status": "received",
+          "source": null
+        },
+        {
+          "copy_id": 20,
+          "port_id": "p2_new",
+          "port_label": "P2-新机侧",
+          "direction": "ingress",
+          "frame_kind": "icmp_reply",
+          "frame_desc": "ICMP 应答 seq=7 192.168.10.1 -> 192.168.10.10",
+          "created_at_s": 2.0002,
+          "dst_mac": "02:10:00:00:00:0a",
+          "src_mac": "02:00:00:00:00:01",
+          "frame_len": 58,
+          "queued_at_s": 2.0002,
+          "delivered_at_s": 2.0002,
+          "drain_started_at_s": null,
+          "received_at_s": 2.0003,
+          "received_datagram_len": 74,
+          "received_frame_len": 58,
+          "received_frame_sha256": "ecd27ac4852c2c4e8b464e73865c8eb7bf71b9eacbf594d9abb32892af152994",
+          "raw_frame_hex": "02100000000a02000000000108004500002c5647000040018f2ec0a80a01c0a80a0a0000a791564700074756504e00000007410354755ebf763c",
+          "status": "received",
+          "source": null
+        },
+        {
+          "copy_id": 21,
+          "port_id": "p2_new",
+          "port_label": "P2-新机侧",
+          "direction": "egress",
+          "frame_kind": "probe_icmp",
+          "frame_desc": "ICMP 探测 seq=8 192.168.10.10 -> 192.168.10.1",
+          "created_at_s": 2.3005,
+          "dst_mac": "02:00:00:00:00:01",
+          "src_mac": "02:10:00:00:00:0a",
+          "frame_len": 58,
+          "queued_at_s": 2.3005,
+          "delivered_at_s": 2.3006,
+          "drain_started_at_s": null,
+          "received_at_s": null,
+          "received_datagram_len": null,
+          "received_frame_len": null,
+          "received_frame_sha256": null,
+          "raw_frame_hex": null,
+          "status": "missing_after_deadline",
+          "source": "simulated_mirror_loss"
+        },
+        {
+          "copy_id": 22,
+          "port_id": "p2_new",
+          "port_label": "P2-新机侧",
+          "direction": "ingress",
+          "frame_kind": "icmp_reply",
+          "frame_desc": "ICMP 应答 seq=8 192.168.10.1 -> 192.168.10.10",
+          "created_at_s": 2.3007,
+          "dst_mac": "02:10:00:00:00:0a",
+          "src_mac": "02:00:00:00:00:01",
+          "frame_len": 58,
+          "queued_at_s": 2.3007,
+          "delivered_at_s": 2.3008,
+          "drain_started_at_s": null,
+          "received_at_s": 2.3008,
+          "received_datagram_len": 74,
+          "received_frame_len": 58,
+          "received_frame_sha256": "0a8ba02761b5013d08a0c40458a0a0acd2abe678402b233fde66d8b0169e0265",
+          "raw_frame_hex": "02100000000a02000000000108004500002c5647000040018f2ec0a80a01c0a80a0a0000278c564700084756504e0000000841035477c66b8e91",
+          "status": "received",
+          "source": null
+        }
+      ]
+    }
+  },
+  "mirror_query": {
+    "enabled": true,
+    "ports": [
+      "p1_old",
+      "p2_new"
+    ],
+    "directions": [
+      "ingress",
+      "egress"
+    ],
+    "full_policy": "drop_oldest",
+    "cap": 100,
+    "tx_interval_s": 0.0,
+    "loss_every_n": 3,
+    "queue_depth": 0,
+    "copies_created": 22,
+    "requested_directions_note": "入方向以交换机端口实收帧为准；出方向以交换机端口实际发出为准",
+    "start_paused": false,
+    "paused": false,
+    "pause_count": 0,
+    "resume_count": 0,
+    "delivered": 22,
+    "received": 15,
+    "pending": 7,
+    "dropped_paused": 0,
+    "dropped_queue_full": 0,
+    "replaced_older": 0,
+    "replaced_by_newer": 0,
+    "invalid_receipts": 0,
+    "simulated_mirror_loss": 7,
+    "grace_s": 0.8,
+    "drain_started_at_s": 3.3999,
+    "grace_deadline_at_s": 4.1999,
+    "finalized": true,
+    "finalized_at_s": 4.200489974988159,
+    "missing_copy_ids": [
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21
+    ],
+    "received_copy_ids": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      13,
+      14,
+      16,
+      17,
+      19,
+      20,
+      22
+    ],
+    "missing_reasons": {
+      "3": "missing_after_deadline",
+      "6": "missing_after_deadline",
+      "9": "missing_after_deadline",
+      "12": "missing_after_deadline",
+      "15": "missing_after_deadline",
+      "18": "missing_after_deadline",
+      "21": "missing_after_deadline"
+    },
+    "matched_probe_ports": [
+      {
+        "probe_seq": 2,
+        "copy_id": 5,
+        "port_id": "p1_old",
+        "port_label": "P1-旧机侧",
+        "direction": "egress",
+        "direction_label": "出方向(端口实际发出)",
+        "received_at_s": 0.5007,
+        "frame_desc": "ICMP 探测 seq=2 192.168.10.10 -> 192.168.10.1"
+      },
+      {
+        "probe_seq": 3,
+        "copy_id": 7,
+        "port_id": "p1_old",
+        "port_label": "P1-旧机侧",
+        "direction": "egress",
+        "direction_label": "出方向(端口实际发出)",
+        "received_at_s": 0.8002,
+        "frame_desc": "ICMP 探测 seq=3 192.168.10.10 -> 192.168.10.1"
+      },
+      {
+        "probe_seq": 4,
+        "copy_id": 11,
+        "port_id": "p2_new",
+        "port_label": "P2-新机侧",
+        "direction": "egress",
+        "direction_label": "出方向(端口实际发出)",
+        "received_at_s": 1.1009,
+        "frame_desc": "ICMP 探测 seq=4 192.168.10.10 -> 192.168.10.1"
+      },
+      {
+        "probe_seq": 5,
+        "copy_id": 13,
+        "port_id": "p2_new",
+        "port_label": "P2-新机侧",
+        "direction": "egress",
+        "direction_label": "出方向(端口实际发出)",
+        "received_at_s": 1.4003,
+        "frame_desc": "ICMP 探测 seq=5 192.168.10.10 -> 192.168.10.1"
+      },
+      {
+        "probe_seq": 6,
+        "copy_id": 17,
+        "port_id": "p2_new",
+        "port_label": "P2-新机侧",
+        "direction": "egress",
+        "direction_label": "出方向(端口实际发出)",
+        "received_at_s": 1.7006,
+        "frame_desc": "ICMP 探测 seq=6 192.168.10.10 -> 192.168.10.1"
+      },
+      {
+        "probe_seq": 7,
+        "copy_id": 19,
+        "port_id": "p2_new",
+        "port_label": "P2-新机侧",
+        "direction": "egress",
+        "direction_label": "出方向(端口实际发出)",
+        "received_at_s": 2.0001,
+        "frame_desc": "ICMP 探测 seq=7 192.168.10.10 -> 192.168.10.1"
+      }
+    ],
+    "missing_probe_copies": [
+      {
+        "probe_seq": 1,
+        "copy_id": 3,
+        "port_id": "p1_old",
+        "port_label": "P1-旧机侧",
+        "direction": "egress",
+        "direction_label": "出方向(端口实际发出)",
+        "status": "missing_after_deadline",
+        "reason": "演练结束后收包宽限到期仍未实收"
+      },
+      {
+        "probe_seq": 8,
+        "copy_id": 21,
+        "port_id": "p2_new",
+        "port_label": "P2-新机侧",
+        "direction": "egress",
+        "direction_label": "出方向(端口实际发出)",
+        "status": "missing_after_deadline",
+        "reason": "演练结束后收包宽限到期仍未实收"
+      }
+    ],
+    "copies": [
+      {
+        "copy_id": 1,
+        "port_id": "p1_old",
+        "port_label": "P1-旧机侧",
+        "direction": "ingress",
+        "frame_kind": "garp",
+        "frame_desc": "无偿ARP 02:00:00:00:00:01 -> 192.168.10.1",
+        "created_at_s": 0.0232,
+        "dst_mac": "ff:ff:ff:ff:ff:ff",
+        "src_mac": "02:00:00:00:00:01",
+        "frame_len": 42,
+        "queued_at_s": 0.0232,
+        "delivered_at_s": 0.0233,
+        "drain_started_at_s": null,
+        "received_at_s": 0.0234,
+        "received_datagram_len": 58,
+        "received_frame_len": 42,
+        "received_frame_sha256": "a03b271e64e8b1979f482f872ab6b2f6ba3db152fc678dcd81527e4d1f37f7df",
+        "raw_frame_hex": "ffffffffffff02000000000108060001080006040001020000000001c0a80a01000000000000c0a80a01",
+        "status": "received",
+        "source": null
+      },
+      {
+        "copy_id": 2,
+        "port_id": "p2_new",
+        "port_label": "P2-新机侧",
+        "direction": "egress",
+        "frame_kind": "garp",
+        "frame_desc": "无偿ARP 02:00:00:00:00:01 -> 192.168.10.1",
+        "created_at_s": 0.0233,
+        "dst_mac": "ff:ff:ff:ff:ff:ff",
+        "src_mac": "02:00:00:00:00:01",
+        "frame_len": 42,
+        "queued_at_s": 0.0233,
+        "delivered_at_s": 0.0235,
+        "drain_started_at_s": null,
+        "received_at_s": 0.0235,
+        "received_datagram_len": 58,
+        "received_frame_len": 42,
+        "received_frame_sha256": "a03b271e64e8b1979f482f872ab6b2f6ba3db152fc678dcd81527e4d1f37f7df",
+        "raw_frame_hex": "ffffffffffff02000000000108060001080006040001020000000001c0a80a01000000000000c0a80a01",
+        "status": "received",
+        "source": null
+      },
+      {
+        "copy_id": 3,
+        "port_id": "p1_old",
+        "port_label": "P1-旧机侧",
+        "direction": "egress",
+        "frame_kind": "probe_icmp",
+        "frame_desc": "ICMP 探测 seq=1 192.168.10.10 -> 192.168.10.1",
+        "created_at_s": 0.2003,
+        "dst_mac": "02:00:00:00:00:01",
+        "src_mac": "02:10:00:00:00:0a",
+        "frame_len": 58,
+        "queued_at_s": 0.2003,
+        "delivered_at_s": 0.2004,
+        "drain_started_at_s": null,
+        "received_at_s": null,
+        "received_datagram_len": null,
+        "received_frame_len": null,
+        "received_frame_sha256": null,
+        "raw_frame_hex": null,
+        "status": "missing_after_deadline",
+        "source": "simulated_mirror_loss"
+      },
+      {
+        "copy_id": 4,
+        "port_id": "p1_old",
+        "port_label": "P1-旧机侧",
+        "direction": "ingress",
+        "frame_kind": "icmp_reply",
+        "frame_desc": "ICMP 应答 seq=1 192.168.10.1 -> 192.168.10.10",
+        "created_at_s": 0.2006,
+        "dst_mac": "02:10:00:00:00:0a",
+        "src_mac": "02:00:00:00:00:01",
+        "frame_len": 58,
+        "queued_at_s": 0.2006,
+        "delivered_at_s": 0.2007,
+        "drain_started_at_s": null,
+        "received_at_s": 0.2007,
+        "received_datagram_len": 74,
+        "received_frame_len": 58,
+        "received_frame_sha256": "2f40e1189b5bd7024f1d348f01ccaa3ce773d283727657ed145c171c4e7c1184",
+        "raw_frame_hex": "02100000000a02000000000108004500002c5647000040018f2ec0a80a01c0a80a0a000083a6564700014756504e0000000141035466f8fc0005",
+        "status": "received",
+        "source": null
+      },
+      {
+        "copy_id": 5,
+        "port_id": "p1_old",
+        "port_label": "P1-旧机侧",
+        "direction": "egress",
+        "frame_kind": "probe_icmp",
+        "frame_desc": "ICMP 探测 seq=2 192.168.10.10 -> 192.168.10.1",
+        "created_at_s": 0.5005,
+        "dst_mac": "02:00:00:00:00:01",
+        "src_mac": "02:10:00:00:00:0a",
+        "frame_len": 58,
+        "queued_at_s": 0.5005,
+        "delivered_at_s": 0.5006,
+        "drain_started_at_s": null,
+        "received_at_s": 0.5007,
+        "received_datagram_len": 74,
+        "received_frame_len": 58,
+        "received_frame_sha256": "753168945cae471ed1da35248fc5a925bcd575aa9082a262a3130d3abe318d88",
+        "raw_frame_hex": "02000000000102100000000a08004500002c5647000040018f2ec0a80a0ac0a80a01080053f1564700024756504e00000002410354695fcfc0e2",
+        "status": "received",
+        "source": null
+      },
+      {
+        "copy_id": 6,
+        "port_id": "p1_old",
+        "port_label": "P1-旧机侧",
+        "direction": "ingress",
+        "frame_kind": "icmp_reply",
+        "frame_desc": "ICMP 应答 seq=2 192.168.10.1 -> 192.168.10.10",
+        "created_at_s": 0.5008,
+        "dst_mac": "02:10:00:00:00:0a",
+        "src_mac": "02:00:00:00:00:01",
+        "frame_len": 58,
+        "queued_at_s": 0.5008,
+        "delivered_at_s": 0.5009,
+        "drain_started_at_s": null,
+        "received_at_s": null,
+        "received_datagram_len": null,
+        "received_frame_len": null,
+        "received_frame_sha256": null,
+        "raw_frame_hex": null,
+        "status": "missing_after_deadline",
+        "source": "simulated_mirror_loss"
+      },
+      {
+        "copy_id": 7,
+        "port_id": "p1_old",
+        "port_label": "P1-旧机侧",
+        "direction": "egress",
+        "frame_kind": "probe_icmp",
+        "frame_desc": "ICMP 探测 seq=3 192.168.10.10 -> 192.168.10.1",
+        "created_at_s": 0.8,
+        "dst_mac": "02:00:00:00:00:01",
+        "src_mac": "02:10:00:00:00:0a",
+        "frame_len": 58,
+        "queued_at_s": 0.8,
+        "delivered_at_s": 0.8001,
+        "drain_started_at_s": null,
+        "received_at_s": 0.8002,
+        "received_datagram_len": 74,
+        "received_frame_len": 58,
+        "received_frame_sha256": "432da50ad7eb6579ea2a101689d466d7727e5d2e426c6369f95dc762e970978e",
+        "raw_frame_hex": "02000000000102100000000a08004500002c5647000040018f2ec0a80a0ac0a80a010800c73d564700034756504e000000034103546bc52ae836",
+        "status": "received",
+        "source": null
+      },
+      {
+        "copy_id": 8,
+        "port_id": "p1_old",
+        "port_label": "P1-旧机侧",
+        "direction": "ingress",
+        "frame_kind": "icmp_reply",
+        "frame_desc": "ICMP 应答 seq=3 192.168.10.1 -> 192.168.10.10",
+        "created_at_s": 0.8003,
+        "dst_mac": "02:10:00:00:00:0a",
+        "src_mac": "02:00:00:00:00:01",
+        "frame_len": 58,
+        "queued_at_s": 0.8003,
+        "delivered_at_s": 0.8004,
+        "drain_started_at_s": null,
+        "received_at_s": 0.8004,
+        "received_datagram_len": 74,
+        "received_frame_len": 58,
+        "received_frame_sha256": "8ff08fb477ab6500e638d8127da91cf50f1e8de25e8a17d696bebfd7cfaa671d",
+        "raw_frame_hex": "02100000000a02000000000108004500002c5647000040018f2ec0a80a01c0a80a0a0000cf3d564700034756504e000000034103546bc52ae836",
+        "status": "received",
+        "source": null
+      },
+      {
+        "copy_id": 9,
+        "port_id": "p2_new",
+        "port_label": "P2-新机侧",
+        "direction": "ingress",
+        "frame_kind": "garp",
+        "frame_desc": "无偿ARP 02:00:00:00:00:01 -> 192.168.10.1",
+        "created_at_s": 1.0002,
+        "dst_mac": "ff:ff:ff:ff:ff:ff",
+        "src_mac": "02:00:00:00:00:01",
+        "frame_len": 42,
+        "queued_at_s": 1.0002,
+        "delivered_at_s": 1.0004,
+        "drain_started_at_s": null,
+        "received_at_s": null,
+        "received_datagram_len": null,
+        "received_frame_len": null,
+        "received_frame_sha256": null,
+        "raw_frame_hex": null,
+        "status": "missing_after_deadline",
+        "source": "simulated_mirror_loss"
+      },
+      {
+        "copy_id": 10,
+        "port_id": "p1_old",
+        "port_label": "P1-旧机侧",
+        "direction": "egress",
+        "frame_kind": "garp",
+        "frame_desc": "无偿ARP 02:00:00:00:00:01 -> 192.168.10.1",
+        "created_at_s": 1.0003,
+        "dst_mac": "ff:ff:ff:ff:ff:ff",
+        "src_mac": "02:00:00:00:00:01",
+        "frame_len": 42,
+        "queued_at_s": 1.0003,
+        "delivered_at_s": 1.0005,
+        "drain_started_at_s": null,
+        "received_at_s": 1.0005,
+        "received_datagram_len": 58,
+        "received_frame_len": 42,
+        "received_frame_sha256": "a03b271e64e8b1979f482f872ab6b2f6ba3db152fc678dcd81527e4d1f37f7df",
+        "raw_frame_hex": "ffffffffffff02000000000108060001080006040001020000000001c0a80a01000000000000c0a80a01",
+        "status": "received",
+        "source": null
+      },
+      {
+        "copy_id": 11,
+        "port_id": "p2_new",
+        "port_label": "P2-新机侧",
+        "direction": "egress",
+        "frame_kind": "probe_icmp",
+        "frame_desc": "ICMP 探测 seq=4 192.168.10.10 -> 192.168.10.1",
+        "created_at_s": 1.1007,
+        "dst_mac": "02:00:00:00:00:01",
+        "src_mac": "02:10:00:00:00:0a",
+        "frame_len": 58,
+        "queued_at_s": 1.1007,
+        "delivered_at_s": 1.1008,
+        "drain_started_at_s": null,
+        "received_at_s": 1.1009,
+        "received_datagram_len": 74,
+        "received_frame_len": 58,
+        "received_frame_sha256": "846bdcd6378b47d383efa57d4d79d2f285df4e7a421320ef8a67f64080a0b3f7",
+        "raw_frame_hex": "02000000000102100000000a08004500002c5647000040018f2ec0a80a0ac0a80a0108000ecc564700044756504e000000044103546e2d3a3894",
+        "status": "received",
+        "source": null
+      },
+      {
+        "copy_id": 12,
+        "port_id": "p2_new",
+        "port_label": "P2-新机侧",
+        "direction": "ingress",
+        "frame_kind": "icmp_reply",
+        "frame_desc": "ICMP 应答 seq=4 192.168.10.1 -> 192.168.10.10",
+        "created_at_s": 1.101,
+        "dst_mac": "02:10:00:00:00:0a",
+        "src_mac": "02:00:00:00:00:01",
+        "frame_len": 58,
+        "queued_at_s": 1.101,
+        "delivered_at_s": 1.1011,
+        "drain_started_at_s": null,
+        "received_at_s": null,
+        "received_datagram_len": null,
+        "received_frame_len": null,
+        "received_frame_sha256": null,
+        "raw_frame_hex": null,
+        "status": "missing_after_deadline",
+        "source": "simulated_mirror_loss"
+      },
+      {
+        "copy_id": 13,
+        "port_id": "p2_new",
+        "port_label": "P2-新机侧",
+        "direction": "egress",
+        "frame_kind": "probe_icmp",
+        "frame_desc": "ICMP 探测 seq=5 192.168.10.10 -> 192.168.10.1",
+        "created_at_s": 1.4001,
+        "dst_mac": "02:00:00:00:00:01",
+        "src_mac": "02:10:00:00:00:0a",
+        "frame_len": 58,
+        "queued_at_s": 1.4001,
+        "delivered_at_s": 1.4002,
+        "drain_started_at_s": null,
+        "received_at_s": 1.4003,
+        "received_datagram_len": 74,
+        "received_frame_len": 58,
+        "received_frame_sha256": "8f15cf8c10970170fbed2fe9a8e78cc5731fb0f31bd8335367afe8ed9c266346",
+        "raw_frame_hex": "02000000000102100000000a08004500002c5647000040018f2ec0a80a0ac0a80a010800cc0c564700054756504e000000054103547092661623",
+        "status": "received",
+        "source": null
+      },
+      {
+        "copy_id": 14,
+        "port_id": "p2_new",
+        "port_label": "P2-新机侧",
+        "direction": "ingress",
+        "frame_kind": "icmp_reply",
+        "frame_desc": "ICMP 应答 seq=5 192.168.10.1 -> 192.168.10.10",
+        "created_at_s": 1.4004,
+        "dst_mac": "02:10:00:00:00:0a",
+        "src_mac": "02:00:00:00:00:01",
+        "frame_len": 58,
+        "queued_at_s": 1.4004,
+        "delivered_at_s": 1.4005,
+        "drain_started_at_s": null,
+        "received_at_s": 1.4005,
+        "received_datagram_len": 74,
+        "received_frame_len": 58,
+        "received_frame_sha256": "2c5b6ca857a0097135571846668a8ef094ca029eefe2df035f90baca5cbc9a68",
+        "raw_frame_hex": "02100000000a02000000000108004500002c5647000040018f2ec0a80a01c0a80a0a0000d40c564700054756504e000000054103547092661623",
+        "status": "received",
+        "source": null
+      },
+      {
+        "copy_id": 15,
+        "port_id": "p2_new",
+        "port_label": "P2-新机侧",
+        "direction": "ingress",
+        "frame_kind": "garp",
+        "frame_desc": "无偿ARP 02:00:00:00:00:01 -> 192.168.10.1",
+        "created_at_s": 1.5006,
+        "dst_mac": "ff:ff:ff:ff:ff:ff",
+        "src_mac": "02:00:00:00:00:01",
+        "frame_len": 42,
+        "queued_at_s": 1.5006,
+        "delivered_at_s": 1.5007,
+        "drain_started_at_s": null,
+        "received_at_s": null,
+        "received_datagram_len": null,
+        "received_frame_len": null,
+        "received_frame_sha256": null,
+        "raw_frame_hex": null,
+        "status": "missing_after_deadline",
+        "source": "simulated_mirror_loss"
+      },
+      {
+        "copy_id": 16,
+        "port_id": "p1_old",
+        "port_label": "P1-旧机侧",
+        "direction": "egress",
+        "frame_kind": "garp",
+        "frame_desc": "无偿ARP 02:00:00:00:00:01 -> 192.168.10.1",
+        "created_at_s": 1.5007,
+        "dst_mac": "ff:ff:ff:ff:ff:ff",
+        "src_mac": "02:00:00:00:00:01",
+        "frame_len": 42,
+        "queued_at_s": 1.5007,
+        "delivered_at_s": 1.5008,
+        "drain_started_at_s": null,
+        "received_at_s": 1.5008,
+        "received_datagram_len": 58,
+        "received_frame_len": 42,
+        "received_frame_sha256": "a03b271e64e8b1979f482f872ab6b2f6ba3db152fc678dcd81527e4d1f37f7df",
+        "raw_frame_hex": "ffffffffffff02000000000108060001080006040001020000000001c0a80a01000000000000c0a80a01",
+        "status": "received",
+        "source": null
+      },
+      {
+        "copy_id": 17,
+        "port_id": "p2_new",
+        "port_label": "P2-新机侧",
+        "direction": "egress",
+        "frame_kind": "probe_icmp",
+        "frame_desc": "ICMP 探测 seq=6 192.168.10.10 -> 192.168.10.1",
+        "created_at_s": 1.7004,
+        "dst_mac": "02:00:00:00:00:01",
+        "src_mac": "02:10:00:00:00:0a",
+        "frame_len": 58,
+        "queued_at_s": 1.7004,
+        "delivered_at_s": 1.7005,
+        "drain_started_at_s": null,
+        "received_at_s": 1.7006,
+        "received_datagram_len": 74,
+        "received_frame_len": 58,
+        "received_frame_sha256": "8addffed00f92f2b3010a69c01a9ccd351f0e2c64b6dad0e6efc8fabc2d158aa",
+        "raw_frame_hex": "02000000000102100000000a08004500002c5647000040018f2ec0a80a0ac0a80a010800c2e9564700064756504e0000000641035472f961b846",
+        "status": "received",
+        "source": null
+      },
+      {
+        "copy_id": 18,
+        "port_id": "p2_new",
+        "port_label": "P2-新机侧",
+        "direction": "ingress",
+        "frame_kind": "icmp_reply",
+        "frame_desc": "ICMP 应答 seq=6 192.168.10.1 -> 192.168.10.10",
+        "created_at_s": 1.7007,
+        "dst_mac": "02:10:00:00:00:0a",
+        "src_mac": "02:00:00:00:00:01",
+        "frame_len": 58,
+        "queued_at_s": 1.7007,
+        "delivered_at_s": 1.7008,
+        "drain_started_at_s": null,
+        "received_at_s": null,
+        "received_datagram_len": null,
+        "received_frame_len": null,
+        "received_frame_sha256": null,
+        "raw_frame_hex": null,
+        "status": "missing_after_deadline",
+        "source": "simulated_mirror_loss"
+      },
+      {
+        "copy_id": 19,
+        "port_id": "p2_new",
+        "port_label": "P2-新机侧",
+        "direction": "egress",
+        "frame_kind": "probe_icmp",
+        "frame_desc": "ICMP 探测 seq=7 192.168.10.10 -> 192.168.10.1",
+        "created_at_s": 1.9999,
+        "dst_mac": "02:00:00:00:00:01",
+        "src_mac": "02:10:00:00:00:0a",
+        "frame_len": 58,
+        "queued_at_s": 1.9999,
+        "delivered_at_s": 2.0,
+        "drain_started_at_s": null,
+        "received_at_s": 2.0001,
+        "received_datagram_len": 74,
+        "received_frame_len": 58,
+        "received_frame_sha256": "8aba0c9f6644b5fa7d87a5f73e204de891a8237ccf6a53ec7ed128435f40f5ee",
+        "raw_frame_hex": "02000000000102100000000a08004500002c5647000040018f2ec0a80a0ac0a80a0108009f91564700074756504e00000007410354755ebf763c",
+        "status": "received",
+        "source": null
+      },
+      {
+        "copy_id": 20,
+        "port_id": "p2_new",
+        "port_label": "P2-新机侧",
+        "direction": "ingress",
+        "frame_kind": "icmp_reply",
+        "frame_desc": "ICMP 应答 seq=7 192.168.10.1 -> 192.168.10.10",
+        "created_at_s": 2.0002,
+        "dst_mac": "02:10:00:00:00:0a",
+        "src_mac": "02:00:00:00:00:01",
+        "frame_len": 58,
+        "queued_at_s": 2.0002,
+        "delivered_at_s": 2.0002,
+        "drain_started_at_s": null,
+        "received_at_s": 2.0003,
+        "received_datagram_len": 74,
+        "received_frame_len": 58,
+        "received_frame_sha256": "ecd27ac4852c2c4e8b464e73865c8eb7bf71b9eacbf594d9abb32892af152994",
+        "raw_frame_hex": "02100000000a02000000000108004500002c5647000040018f2ec0a80a01c0a80a0a0000a791564700074756504e00000007410354755ebf763c",
+        "status": "received",
+        "source": null
+      },
+      {
+        "copy_id": 21,
+        "port_id": "p2_new",
+        "port_label": "P2-新机侧",
+        "direction": "egress",
+        "frame_kind": "probe_icmp",
+        "frame_desc": "ICMP 探测 seq=8 192.168.10.10 -> 192.168.10.1",
+        "created_at_s": 2.3005,
+        "dst_mac": "02:00:00:00:00:01",
+        "src_mac": "02:10:00:00:00:0a",
+        "frame_len": 58,
+        "queued_at_s": 2.3005,
+        "delivered_at_s": 2.3006,
+        "drain_started_at_s": null,
+        "received_at_s": null,
+        "received_datagram_len": null,
+        "received_frame_len": null,
+        "received_frame_sha256": null,
+        "raw_frame_hex": null,
+        "status": "missing_after_deadline",
+        "source": "simulated_mirror_loss"
+      },
+      {
+        "copy_id": 22,
+        "port_id": "p2_new",
+        "port_label": "P2-新机侧",
+        "direction": "ingress",
+        "frame_kind": "icmp_reply",
+        "frame_desc": "ICMP 应答 seq=8 192.168.10.1 -> 192.168.10.10",
+        "created_at_s": 2.3007,
+        "dst_mac": "02:10:00:00:00:0a",
+        "src_mac": "02:00:00:00:00:01",
+        "frame_len": 58,
+        "queued_at_s": 2.3007,
+        "delivered_at_s": 2.3008,
+        "drain_started_at_s": null,
+        "received_at_s": 2.3008,
+        "received_datagram_len": 74,
+        "received_frame_len": 58,
+        "received_frame_sha256": "0a8ba02761b5013d08a0c40458a0a0acd2abe678402b233fde66d8b0169e0265",
+        "raw_frame_hex": "02100000000a02000000000108004500002c5647000040018f2ec0a80a01c0a80a0a0000278c564700084756504e0000000841035477c66b8e91",
+        "status": "received",
+        "source": null
+      }
+    ]
+  }
+}

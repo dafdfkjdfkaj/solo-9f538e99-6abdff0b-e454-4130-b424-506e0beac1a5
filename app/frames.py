@@ -246,3 +246,39 @@ def build_arp_reply_frame(sender_mac: str, sender_ip: str,
     sm = str_mac(sender_mac)
     arp = build_arp(ARP_OP_REPLY, sm, str_ip(sender_ip), target_mac, target_ip)
     return build_ethernet(target_mac, sm, ETH_P_ARP, arp)
+
+
+# --------------------------------------------------------------------------- #
+# 镜像口封装：16 字节镜像标记头 + 完整以太网帧
+# --------------------------------------------------------------------------- #
+# 镜像副本经独立的本机 UDP 隧道送往镜像接收端。标记头只用于隧道传输，
+# 其后的载荷保持**完整、未经改写的原始 Ethernet II 帧字节**（查询时原样返回）。
+MIRROR_MAGIC = b"VGMIRR01"
+MIRROR_DIR_INGRESS = 0
+MIRROR_DIR_EGRESS = 1
+MIRROR_HEADER = struct.Struct("!8sIBBH")  # magic, copy_id, port_code, direction, frame_len
+MIRROR_HEADER_LEN = MIRROR_HEADER.size
+
+
+def build_mirror_datagram(copy_id: int, port_code: int, direction_code: int,
+                          frame: bytes) -> bytes:
+    """构造镜像 UDP 数据报：标记头 + 完整原始帧。"""
+    return MIRROR_HEADER.pack(
+        MIRROR_MAGIC, copy_id & 0xFFFFFFFF, port_code & 0xFF,
+        direction_code & 0xFF, len(frame) & 0xFFFF,
+    ) + frame
+
+
+def parse_mirror_datagram(data: bytes) -> Optional[tuple[int, int, int, bytes]]:
+    """解析镜像 UDP 数据报，返回 ``(copy_id, port_code, direction_code, frame)``。
+
+    不是镜像封装或帧长不符时返回 ``None``，由调用方计为无效接收。
+    """
+    if len(data) < MIRROR_HEADER_LEN:
+        return None
+    magic, copy_id, port_code, direction_code, frame_len = MIRROR_HEADER.unpack(
+        data[:MIRROR_HEADER_LEN]
+    )
+    if magic != MIRROR_MAGIC or len(data) != MIRROR_HEADER_LEN + frame_len:
+        return None
+    return copy_id, port_code, direction_code, data[MIRROR_HEADER_LEN:]

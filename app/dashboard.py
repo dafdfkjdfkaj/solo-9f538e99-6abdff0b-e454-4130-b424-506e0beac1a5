@@ -100,6 +100,30 @@ INDEX_HTML = r"""<!DOCTYPE html>
     <label class="chk"><input type="checkbox" id="lose_first_garp">
       <span>模拟首份无偿 ARP 在到达交换机前丢失（仍占额度）</span></label>
 
+    <h2 style="margin-top:20px">交换机镜像口</h2>
+    <label class="chk"><input type="checkbox" id="mirror_enabled">
+      <span>启用镜像口（只观察，不影响学习/转发）</span></label>
+    <label class="f"><span>观察端口 mirror_ports（逗号分隔：p0_host,p1_old,p2_new）</span>
+      <input type="text" id="mirror_ports" style="width:100%;padding:7px 9px;border-radius:6px;
+        border:1px solid #334155;background:#0b1220;color:#e2e8f0;font-size:14px"></label>
+    <label class="f"><span>镜像方向 mirror_directions（ingress=实收 / egress=实际发出）</span>
+      <input type="text" id="mirror_directions" style="width:100%;padding:7px 9px;border-radius:6px;
+        border:1px solid #334155;background:#0b1220;color:#e2e8f0;font-size:14px"></label>
+    <label class="f"><span>待发副本上限 mirror_copy_cap（份）</span>
+      <input type="number" id="mirror_copy_cap" step="1" min="1" max="500"></label>
+    <label class="f"><span>队列满规则 mirror_full_policy</span>
+      <select id="mirror_full_policy" style="width:100%;padding:7px 9px;border-radius:6px;
+        border:1px solid #334155;background:#0b1220;color:#e2e8f0;font-size:14px">
+        <option value="drop_oldest">drop_oldest 替换最早排队，保留最新现场</option>
+        <option value="drop_newest">drop_newest 留住早期帧，丢弃新副本</option>
+      </select></label>
+    <label class="chk"><input type="checkbox" id="mirror_start_paused">
+      <span>镜像从暂停状态开始</span></label>
+    <div class="row" style="margin-top:8px">
+      <button id="mirrorPauseBtn" disabled>暂停镜像</button>
+      <button id="mirrorResumeBtn" disabled>恢复镜像</button>
+    </div>
+
     <div class="row" style="margin-top:14px">
       <button class="primary" id="startBtn">▶ 发起演练</button>
       <button id="cancelBtn" disabled>取消</button>
@@ -129,6 +153,8 @@ INDEX_HTML = r"""<!DOCTYPE html>
       <button data-tab="events" class="active">事件流</button>
       <button data-tab="probes">探测明细</button>
       <button data-tab="mac">MAC 表</button>
+      <button data-tab="mirror">镜像副本</button>
+      <button data-tab="mirrorProbe">探测端口画像</button>
     </div>
 
     <div id="tab-events" class="tabpane">
@@ -151,33 +177,71 @@ INDEX_HTML = r"""<!DOCTYPE html>
         <tbody id="macBody"></tbody>
       </table></div>
     </div>
+    <div id="tab-mirror" class="tabpane hidden">
+      <div id="mirrorSummary" class="muted" style="margin-bottom:8px"></div>
+      <div class="scroll"><table>
+        <thead><tr><th>#</th><th>端口</th><th>方向</th><th>帧</th><th>状态</th>
+          <th>产生 t(s)</th><th>实收 t(s)</th><th>实收帧长</th><th>原文(SHA-256)</th></tr></thead>
+        <tbody id="mirrorBody"></tbody>
+      </table></div>
+    </div>
+    <div id="tab-mirrorProbe" class="tabpane hidden">
+      <div class="scroll"><table>
+        <thead><tr><th>探测#</th><th>副本#</th><th>端口</th><th>方向</th>
+          <th>应出现</th><th>实收/缺失原因</th></tr></thead>
+        <tbody id="mirrorProbeBody"></tbody>
+      </table></div>
+    </div>
   </section>
 </main>
 
 <script>
 const FIELDS = ["probe_start_s","probe_interval_s","probe_stop_s","switch_at_s",
   "aging_s","garp_max","garp_interval_s","garp_start_offset_s"];
+const MIRROR_FIELDS = ["mirror_copy_cap"];
 const PRESETS = {
   normal: {probe_start_s:0.3, probe_interval_s:0.4, probe_stop_s:5.6, switch_at_s:2.0,
-           aging_s:6.0, garp_max:3, garp_interval_s:0.5, garp_start_offset_s:0.0, lose_first_garp:false},
+           aging_s:6.0, garp_max:3, garp_interval_s:0.5, garp_start_offset_s:0.0, lose_first_garp:false,
+           mirror_enabled:true, mirror_ports:["p1_old","p2_new"], mirror_directions:["ingress","egress"],
+           mirror_copy_cap:8, mirror_full_policy:"drop_oldest", mirror_start_paused:false},
   loss:   {probe_start_s:0.3, probe_interval_s:0.4, probe_stop_s:5.6, switch_at_s:2.0,
-           aging_s:6.0, garp_max:2, garp_interval_s:0.5, garp_start_offset_s:0.0, lose_first_garp:true},
+           aging_s:6.0, garp_max:2, garp_interval_s:0.5, garp_start_offset_s:0.0, lose_first_garp:true,
+           mirror_enabled:true, mirror_ports:["p1_old","p2_new"], mirror_directions:["ingress","egress"],
+           mirror_copy_cap:8, mirror_full_policy:"drop_oldest", mirror_start_paused:false},
   aging:  {probe_start_s:0.2, probe_interval_s:0.3, probe_stop_s:7.4, switch_at_s:1.5,
-           aging_s:2.0, garp_max:1, garp_interval_s:0.5, garp_start_offset_s:0.0, lose_first_garp:true},
+           aging_s:2.0, garp_max:1, garp_interval_s:0.5, garp_start_offset_s:0.0, lose_first_garp:true,
+           mirror_enabled:true, mirror_ports:["p1_old","p2_new"], mirror_directions:["ingress","egress"],
+           mirror_copy_cap:8, mirror_full_policy:"drop_oldest", mirror_start_paused:false},
   never:  {probe_start_s:0.2, probe_interval_s:0.25, probe_stop_s:3.0, switch_at_s:1.0,
-           aging_s:60.0, garp_max:0, garp_interval_s:0.5, garp_start_offset_s:0.0, lose_first_garp:false}
+           aging_s:60.0, garp_max:0, garp_interval_s:0.5, garp_start_offset_s:0.0, lose_first_garp:false,
+           mirror_enabled:true, mirror_ports:["p1_old","p2_new"], mirror_directions:["ingress","egress"],
+           mirror_copy_cap:8, mirror_full_policy:"drop_oldest", mirror_start_paused:false}
 };
-let pollTimer = null, currentId = null;
+let pollTimer = null, currentId = null, mirrorLive = null;
 
 function applyConfig(cfg){
   FIELDS.forEach(k => { document.getElementById(k).value = cfg[k]; });
   document.getElementById("lose_first_garp").checked = !!cfg.lose_first_garp;
+  document.getElementById("mirror_enabled").checked = !!cfg.mirror_enabled;
+  document.getElementById("mirror_ports").value = (cfg.mirror_ports || []).join(",");
+  document.getElementById("mirror_directions").value = (cfg.mirror_directions || []).join(",");
+  document.getElementById("mirror_copy_cap").value = cfg.mirror_copy_cap || 8;
+  document.getElementById("mirror_full_policy").value = cfg.mirror_full_policy || "drop_oldest";
+  document.getElementById("mirror_start_paused").checked = !!cfg.mirror_start_paused;
 }
 function readConfig(){
   const cfg = {};
   FIELDS.forEach(k => { cfg[k] = (k === "garp_max") ? parseInt(document.getElementById(k).value, 10)
                                                  : parseFloat(document.getElementById(k).value); });
   cfg.lose_first_garp = document.getElementById("lose_first_garp").checked;
+  cfg.mirror_enabled = document.getElementById("mirror_enabled").checked;
+  cfg.mirror_ports = document.getElementById("mirror_ports").value.split(",")
+    .map(s => s.trim()).filter(s => s.length > 0);
+  cfg.mirror_directions = document.getElementById("mirror_directions").value.split(",")
+    .map(s => s.trim()).filter(s => s.length > 0);
+  cfg.mirror_copy_cap = parseInt(document.getElementById("mirror_copy_cap").value, 10) || 8;
+  cfg.mirror_full_policy = document.getElementById("mirror_full_policy").value;
+  cfg.mirror_start_paused = document.getElementById("mirror_start_paused").checked;
   return cfg;
 }
 async function loadDefaults(){
@@ -229,6 +293,69 @@ function render(r){
     '<tr><td class="mono">' + esc(m.mac) + '</td><td>' + esc(m.port_label) +
     ' <span class="tag mono">' + esc(m.port_id) + '</span></td>' +
     '<td class="mono">' + m.age_s.toFixed(2) + '</td><td class="mono">' + m.learn_count + '</td></tr>').join("");
+
+  renderMirror(r.mirror);
+}
+function renderMirror(m){
+  if (!m) {
+    document.getElementById("mirrorSummary").textContent = "本次演练未启用镜像口。";
+    document.getElementById("mirrorBody").innerHTML = "";
+    document.getElementById("mirrorProbeBody").innerHTML = "";
+    document.getElementById("mirrorPauseBtn").disabled = true;
+    document.getElementById("mirrorResumeBtn").disabled = true;
+    return;
+  }
+  const pol = m.full_policy === "drop_oldest" ? "队满替换最早（保最新现场）"
+                                              : "队满丢弃新副本（留早期帧）";
+  document.getElementById("mirrorSummary").innerHTML =
+    '端口 <b>' + esc(m.ports.join(", ")) + '</b> · 方向 <b>' + esc(m.directions.join(", ")) + '</b> · ' +
+    esc(pol) + ' · 上限 ' + m.cap + ' · 已建 ' + m.copies_created + ' 份 · 实收 ' + m.received +
+    ' · 队列 ' + m.queue_depth + ' · 暂停 ' + (m.paused ? '<b style="color:var(--warn)">是</b>' : '否') +
+    ' · 暂停/恢复 ' + m.pause_count + '/' + m.resume_count +
+    (m.finalized ? ' · 已结算(缺失 ' + m.missing_copy_ids.length + ' 份)' : ' · 未结算');
+  const statusText = {
+    received: '<span style="color:var(--ok)">实收</span>',
+    queued: '<span class="muted">排队中</span>',
+    sent: '<span class="muted">已交隧道·待实收</span>',
+    dropped_paused: '<span style="color:var(--warn)">暂停中丢弃</span>',
+    dropped_queue_full: '<span style="color:var(--bad)">队满丢弃</span>',
+    replaced_older: '<span style="color:var(--bad)">被替换</span>',
+    replaced_by_newer: '<span style="color:var(--bad)">被替换</span>',
+    missing_after_deadline: '<span style="color:var(--bad)">到期未收</span>'
+  };
+  document.getElementById("mirrorBody").innerHTML = m.copies.map(c =>
+    '<tr><td class="mono">#' + c.copy_id + '</td><td>' + esc(c.port_label) +
+    ' <span class="tag mono">' + esc(c.port_id) + '</span></td>' +
+    '<td>' + esc(c.direction) + '</td>' +
+    '<td>' + esc(c.frame_desc) + '</td>' +
+    '<td>' + (statusText[c.status] || esc(c.status)) +
+    (c.source ? ' <span class="muted">(' + esc(c.source) + ')</span>' : '') + '</td>' +
+    '<td class="mono">' + c.created_at_s.toFixed(2) + '</td>' +
+    '<td class="mono">' + (c.received_at_s == null ? "—" : c.received_at_s.toFixed(3)) + '</td>' +
+    '<td class="mono">' + (c.received_frame_len == null ? "—" : c.received_frame_len) + '</td>' +
+    '<td class="mono muted" style="font-size:10px">' + esc((c.received_frame_sha256 || "—").slice(0, 16)) + '…</td></tr>').join("");
+  const pp = m.matched_probe_ports.map(x =>
+    '<tr><td class="mono">#' + x.probe_seq + '</td><td class="mono">#' + x.copy_id + '</td>' +
+    '<td>' + esc(x.port_label) + '</td><td>' + esc(x.direction_label) + '</td>' +
+    '<td><span style="color:var(--ok)">是</span></td>' +
+    '<td><span style="color:var(--ok)">实收 @' + x.received_at_s.toFixed(3) + 's</span></td></tr>');
+  const mp = m.missing_probe_copies.map(x =>
+    '<tr><td class="mono">#' + x.probe_seq + '</td><td class="mono">#' + x.copy_id + '</td>' +
+    '<td>' + esc(x.port_label) + '</td><td>' + esc(x.direction_label) + '</td>' +
+    '<td><span style="color:var(--bad)">是</span></td>' +
+    '<td><span style="color:var(--bad)">' + esc(x.reason) + '</span></td></tr>');
+  document.getElementById("mirrorProbeBody").innerHTML = pp.concat(mp).join("");
+}
+async function pollMirror(r_drill_status){
+  if (!currentId) return;
+  try {
+    const r = await fetch("/api/drills/" + currentId + "/mirror");
+    if (!r.ok) { mirrorLive = null; return; }
+    mirrorLive = await r.json();
+    const running = !["completed","failed","cancelled"].includes(r_drill_status);
+    document.getElementById("mirrorPauseBtn").disabled = !(running && !mirrorLive.paused);
+    document.getElementById("mirrorResumeBtn").disabled = !(running && mirrorLive.paused);
+  } catch(e){ /* 忽略 */}
 }
 async function poll(){
   if (!currentId) return;
@@ -237,10 +364,14 @@ async function poll(){
     if (!r.ok) return;
     const data = await r.json();
     render(data);
+    await pollMirror(data.status);
     if (["completed","failed","cancelled"].includes(data.status)) {
       clearInterval(pollTimer); pollTimer = null;
       document.getElementById("startBtn").disabled = false;
       document.getElementById("cancelBtn").disabled = true;
+      document.getElementById("mirrorPauseBtn").disabled = true;
+      document.getElementById("mirrorResumeBtn").disabled = true;
+      await pollMirror(data.status);
     }
   } catch(e){ /* 网络抖动下一轮继续 */ }
 }
@@ -250,6 +381,9 @@ async function start(){
   document.getElementById("eventsBody").innerHTML = "";
   document.getElementById("probesBody").innerHTML = "";
   document.getElementById("macBody").innerHTML = "";
+  document.getElementById("mirrorBody").innerHTML = "";
+  document.getElementById("mirrorProbeBody").innerHTML = "";
+  document.getElementById("mirrorSummary").textContent = "";
   const r = await fetch("/api/drills", { method:"POST", headers:{"Content-Type":"application/json"},
                                           body: JSON.stringify(readConfig()) });
   if (!r.ok) {
@@ -270,6 +404,22 @@ async function start(){
 document.getElementById("startBtn").addEventListener("click", start);
 document.getElementById("cancelBtn").addEventListener("click", async () => {
   if (currentId) await fetch("/api/drills/" + currentId + "/cancel", {method:"POST"});
+});
+document.getElementById("mirrorPauseBtn").addEventListener("click", async () => {
+  if (!currentId) return;
+  const r = await fetch("/api/drills/" + currentId + "/mirror/pause", {method:"POST"});
+  const d = await r.json().catch(() => ({}));
+  await pollMirror("running");
+  document.getElementById("mirrorSummary").textContent =
+    (r.ok ? "镜像已暂停：" : "暂停失败：") + (d.note || d.detail || r.status);
+});
+document.getElementById("mirrorResumeBtn").addEventListener("click", async () => {
+  if (!currentId) return;
+  const r = await fetch("/api/drills/" + currentId + "/mirror/resume", {method:"POST"});
+  const d = await r.json().catch(() => ({}));
+  await pollMirror("running");
+  document.getElementById("mirrorSummary").textContent =
+    (r.ok ? "镜像已恢复：" : "恢复失败：") + (d.note || d.detail || r.status);
 });
 document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () =>
   applyConfig(PRESETS[b.dataset.preset])));

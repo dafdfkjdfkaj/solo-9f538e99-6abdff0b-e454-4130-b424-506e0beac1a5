@@ -25,12 +25,12 @@ from fastapi.staticfiles import StaticFiles
 from . import __version__
 from .dashboard import INDEX_HTML
 from .engine import DrillEngine
-from .models import DrillAccepted, DrillConfig, DrillResult
+from .models import DrillAccepted, DrillConfig, DrillResult, MirrorControlAccepted, MirrorResult
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 
 API_DESCRIPTION = """
-## 单 VLAN 虚拟网关换机断时长演练
+## 单 VLAN 虚拟网关换机断时长演练（含交换机镜像口）
 
 本机用 **UDP 数据报承载完整样例以太网帧**，模拟：
 
@@ -45,14 +45,34 @@ API_DESCRIPTION = """
   （`recovery_seconds_from_switch = 首个应答时刻 - 实际切换时刻`）；
 * 演练结束仍无应答则 `recovered=false`，结论为“**尚未恢复**”。
 
+### 交换机镜像口（端口镜像 / SPAN）
+
+在 `POST /api/drills` 的请求体里用 `mirror_enabled` 打开镜像：
+
+* `mirror_ports` 选观察端口（`p0_host` / `p1_old` / `p2_new`），
+  `mirror_directions` 选 `ingress`（端口实收）/ `egress`（端口实际发出）；
+* `mirror_copy_cap` 为**待发镜像副本数上限**；`mirror_full_policy` 决定队满时
+  `drop_oldest` 替换最早排队的副本来保留最新现场，还是 `drop_newest` 留住早期帧；
+* `mirror_start_paused=true` 让镜像从暂停状态开始，可用
+  `POST /api/drills/{id}/mirror/pause` 与 `.../mirror/resume` 在运行中暂停/恢复；
+* 每个被镜像的帧复制一份**完整以太网帧**，标记端口、方向和副本编号，
+  经**独立的本机 UDP 隧道**送往镜像接收端；`GET /api/drills/{id}/mirror` 返回
+  镜像接收端**实收的帧原文**、缺失副本编号与所用规则；
+* 泛洪到两个选中端口时各复制一份（各带自己的 `copy_id`）；
+* 镜像暂停或队列满时，**MAC 学习与业务转发照常**；
+* 演练结束后给镜像留一段**有限的收包时间**，到期仍未实收的副本列为缺失，
+  后续查询沿用这份结算结果。
+
 ### 使用方式
 
 1. 在 `/docs` 打开 `POST /api/drills`，填写参数（或用默认值）后 **Execute**；
 2. 复制返回的 `drill_id`，轮询 `GET /api/drills/{drill_id}`（或打开根页面看实时面板）；
 3. 结果中包含恢复耗时、恢复探测序号、恢复前丢失探测数、GARP 实发/到达/丢失数，
-   以及完整事件流与每条探测的交换机路径，可逐项核对。
+   以及完整事件流、每条探测的交换机路径与全部镜像副本明细，可逐项核对。
+4. 镜像专项查询：`GET /api/drills/{id}/mirror`（逐份帧原文 + 缺失编号 + 规则）。
 
-自测脚本：`scripts/selftest.py`（覆盖正常换机、首份通告丢失、额度用尽后老化、始终无应答）。
+自测脚本：`scripts/selftest.py`（覆盖正常换机、首份通告丢失、额度用尽后老化、
+始终无应答；镜像泛洪复制、暂停/恢复、满队列与到期未收齐）。
 """
 
 app = FastAPI(
@@ -117,6 +137,8 @@ async def create_drill(cfg: DrillConfig) -> DrillAccepted:
         drill_id=engine.drill_id,
         status=engine.status,
         result_url=f"/api/drills/{engine.drill_id}",
+        mirror_ports=list(cfg.mirror_ports) if cfg.mirror_enabled else [],
+        mirror_copy_cap=cfg.mirror_copy_cap,
     )
 
 
@@ -137,9 +159,65 @@ def list_drills() -> list[dict[str, object]]:
             "aging_s": engine.cfg.aging_s,
             "garp_max": engine.cfg.garp_max,
             "lose_first_garp": engine.cfg.lose_first_garp,
+            "mirror_enabled": engine.cfg.mirror_enabled,
+            "mirror_ports": engine.cfg.mirror_ports if engine.cfg.mirror_enabled else [],
+            "mirror_paused": engine.mirror_paused,
         }
         for engine in sorted(DRILLS.values(), key=lambda e: e.created_at, reverse=True)
     ]
+
+
+@app.get(
+    "/api/drills/{drill_id}/mirror",
+    response_model=MirrorResult,
+    tags=["mirror"],
+    summary="查询镜像口结果：实收帧原文、缺失副本编号、所用规则",
+)
+def get_mirror(drill_id: str) -> MirrorResult:
+    engine = DRILLS.get(drill_id)
+    if engine is None:
+        raise HTTPException(status_code=404, detail=f"未知演练 ID: {drill_id}")
+    if not engine.mirror_enabled:
+        raise HTTPException(status_code=404, detail="该演练未启用镜像口（mirror_enabled=false）")
+    return engine._mirror_result()
+
+
+@app.post(
+    "/api/drills/{drill_id}/mirror/pause",
+    response_model=MirrorControlAccepted,
+    tags=["mirror"],
+    summary="运行中暂停镜像（只停镜像，业务转发与 MAC 学习照常）",
+)
+def pause_mirror(drill_id: str) -> MirrorControlAccepted:
+    engine = DRILLS.get(drill_id)
+    if engine is None:
+        raise HTTPException(status_code=404, detail=f"未知演练 ID: {drill_id}")
+    res = engine.pause_mirror(by="api")
+    if not res["ok"]:
+        raise HTTPException(status_code=409, detail=res["reason"])
+    return MirrorControlAccepted(
+        drill_id=drill_id, action="pause", mirror_paused=engine.mirror_paused,
+        status=engine.status, note=res["reason"],
+    )
+
+
+@app.post(
+    "/api/drills/{drill_id}/mirror/resume",
+    response_model=MirrorControlAccepted,
+    tags=["mirror"],
+    summary="运行中恢复镜像并排空积压副本",
+)
+def resume_mirror(drill_id: str) -> MirrorControlAccepted:
+    engine = DRILLS.get(drill_id)
+    if engine is None:
+        raise HTTPException(status_code=404, detail=f"未知演练 ID: {drill_id}")
+    res = engine.resume_mirror(by="api")
+    if not res["ok"]:
+        raise HTTPException(status_code=409, detail=res["reason"])
+    return MirrorControlAccepted(
+        drill_id=drill_id, action="resume", mirror_paused=engine.mirror_paused,
+        status=engine.status, note=res["reason"],
+    )
 
 
 @app.get(
